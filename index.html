@@ -391,6 +391,22 @@
       <p class="island-calendar-footnote">Это маленькие вымышленные праздники жителей My Little World. Календарь показывает даты по местному времени устройства.</p>
     </div>
   </dialog>
-\n  <script src="app.js"></script>
+\n  <dialog id="island-gift-dialog" class="island-gift-dialog">
+    <div class="island-gift-topbar">
+      <div><span class="eyebrow">A LITTLE BIRTHDAY SURPRISE</span><h2>Подарок от друга</h2></div>
+      <button type="button" class="dialog-close" id="island-gift-close" aria-label="Закрыть подарок">×</button>
+    </div>
+    <div class="island-gift-content">
+      <div class="island-gift-ribbon" aria-hidden="true">🎁</div>
+      <p class="island-gift-from" id="island-gift-from"></p>
+      <h3 id="island-gift-title"></h3>
+      <p id="island-gift-message"></p>
+      <div class="island-gift-reward" id="island-gift-reward"></div>
+      <button type="button" class="island-gift-claim" id="island-gift-claim">Сохранить подарок ♡</button>
+      <p class="island-gift-footnote">Подарок останется в этом браузере на этом устройстве.</p>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
 </body>
 </html>
