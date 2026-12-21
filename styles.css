@@ -724,3 +724,80 @@ footer {padding:28px 0 22px;text-align:center;color:#ad958a;font-size:9px;letter
 @media(max-width:700px) {
   .island-time-note {top:7%;font-size:10px;padding:5px 9px}
 }
+
+
+/* Seasonal details — the island follows the calendar */
+.island-season-note {
+  position:absolute;
+  z-index:1;
+  left:15px;bottom:13px;
+  padding:5px 10px;
+  border:1px solid #dfd1c2;
+  border-radius:4px 12px 4px 12px;
+  background:#fffaf0d9;
+  color:#987e70;
+  font:italic 10px "Playfair Display",serif;
+  box-shadow:0 3px 9px #6c574310;
+  transition:background .8s ease,color .8s ease;
+}
+.season-decoration {
+  position:absolute;inset:0;
+  z-index:1;
+  overflow:hidden;
+  pointer-events:none;
+}
+.season-decoration span {
+  position:absolute;
+  display:block;
+  color:#fff9ed;
+  font-size:17px;
+  text-shadow:0 1px 3px #8a766044;
+  opacity:.8;
+}
+.season-decoration span:nth-child(1){left:18%;top:27%}
+.season-decoration span:nth-child(2){left:72%;top:33%}
+.season-decoration span:nth-child(3){left:57%;bottom:16%}
+.season-decoration span:nth-child(4){right:12%;bottom:25%}
+.season-decoration span:nth-child(5){left:38%;top:13%}
+.world-map[data-season="spring"] {
+  background:
+    radial-gradient(ellipse at 82% 18%,#f8e0df88 0 11%,transparent 24%),
+    linear-gradient(145deg,#e1ecdc 0%,#f1e8df 48%,#dce9df 100%);
+}
+.world-map[data-season="spring"]:before {background:linear-gradient(135deg,#f6eadf,#f0e7dc);border-color:#e4d4c6}
+.world-map[data-season="spring"] .tree {color:#a8b994;text-shadow:0 2px #8fa783,1px 3px 4px #63775a38}
+.world-map[data-season="spring"] .season-decoration span:before {content:"✿";color:#d99da9}
+.world-map[data-season="spring"] .island-season-note {background:#fff5f1e8;color:#a4777c;border-color:#e8cfd0}
+.world-map[data-season="summer"] {
+  background:
+    radial-gradient(ellipse at 84% 17%,#fff0bd99 0 12%,transparent 25%),
+    linear-gradient(145deg,#dcebd8 0%,#e8ead7 46%,#d6e8df 100%);
+}
+.world-map[data-season="summer"] .tree {color:#7f9b76;text-shadow:0 2px #6f8b68,1px 3px 4px #63775a38}
+.world-map[data-season="summer"] .season-decoration span:before {content:"✧";color:#e4bc73}
+.world-map[data-season="summer"] .island-season-note {background:#fff8e6e8;color:#8f805f;border-color:#e8d9b7}
+.world-map[data-season="autumn"] {
+  background:
+    radial-gradient(ellipse at 83% 18%,#e9b88c77 0 12%,transparent 25%),
+    linear-gradient(145deg,#e8e1cf 0%,#eee0d2 48%,#d9e1d5 100%);
+}
+.world-map[data-season="autumn"]:before {background:linear-gradient(135deg,#f0e1ce,#eadbca);border-color:#ddc8b3}
+.world-map[data-season="autumn"] .tree {color:#b18b67;text-shadow:0 2px #99764f,1px 3px 4px #63775a38}
+.world-map[data-season="autumn"] .season-decoration span:before {content:"❧";color:#bd8a58}
+.world-map[data-season="autumn"] .island-season-note {background:#fff4e8e8;color:#997354;border-color:#e5cdb5}
+.world-map[data-season="winter"] {
+  background:
+    radial-gradient(ellipse at 83% 17%,#fffdf4aa 0 12%,transparent 26%),
+    linear-gradient(145deg,#e0e5e6 0%,#e9e4e9 48%,#d6e5e2 100%);
+}
+.world-map[data-season="winter"]:before {background:linear-gradient(135deg,#f3eee9,#e7e8e9);border-color:#d5dadd}
+.world-map[data-season="winter"] .tree {color:#91a9a2;text-shadow:0 2px #7f9993,1px 3px 4px #63775a38}
+.world-map[data-season="winter"] .season-decoration span:before {content:"❄";color:#fffdf7}
+.world-map[data-season="winter"] .island-season-note {background:#f8fbf9e8;color:#788f92;border-color:#d0dfe0}
+.world-map[data-season="winter"] .pond {filter:saturate(.78)}
+.world-map[data-season="winter"] .season-decoration span {font-size:14px;opacity:.72}
+.world-map[data-season="night"] .island-season-note {background:#f2edf5e8;color:#786e8b;border-color:#c9bfd2}
+@media(max-width:700px) {
+  .island-season-note {left:10px;bottom:10px;font-size:9px;padding:4px 8px}
+  .season-decoration span {font-size:14px}
+}
