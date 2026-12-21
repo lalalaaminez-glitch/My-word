@@ -45,6 +45,13 @@ A personal cozy digital space with a soft romantic vintage / coquette / soft aca
 - Reading view with estimated reading time and completion status
 - Local browser storage for reading progress and favorites
 
+### Romance Library
+- Two original short romance stories with three chapters each
+- Story categories, tropes, search and reading filters
+- Chapter-by-chapter reader with progress tracking
+- Bookmarks, favorites and personal notes per story
+- Local browser storage on the current device
+
 ## Run locally
 
 ```bash
@@ -61,8 +68,8 @@ npm run preview
 
 ## Next milestones
 
-1. Refine the map using the user's visual references.
-2. Build the romance library and reading experience.
-3. Add account-backed storage and cross-device sync.
+1. Refine the island map using the user's visual references.
+2. Connect account-backed storage and cross-device sync.
+3. Expand the article and romance collections with more original content.
 
-The Romance Library is still a preview; its full features will be implemented in a later stage.
+All room data is currently stored in the browser on the current device. Cross-device sync requires a backend and account system.
