@@ -136,7 +136,12 @@ function updatePaperDate() {
   paperDate.textContent = new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "long", year: "numeric" }).format(new Date());
 }
 
-function resetEditor() {
+function confirmDiscardChanges() {
+  return !dirty || window.confirm("У тебя есть несохранённые изменения. Закрыть их без сохранения?");
+}
+
+function resetEditor(force = false) {
+  if (!force && !confirmDiscardChanges()) return;
   currentEntryId = null;
   currentPhoto = "";
   entryTitle.value = "";
@@ -152,12 +157,13 @@ function resetEditor() {
 }
 
 function openDiary() {
-  resetEditor();
+  resetEditor(true);
   renderEntries();
   diaryDialog.showModal();
 }
 
 function loadEntry(id) {
+  if (!confirmDiscardChanges()) return;
   const entry = entries.find((item) => item.id === id);
   if (!entry) return;
   currentEntryId = entry.id;
@@ -207,10 +213,14 @@ function saveEntry() {
 }
 
 document.querySelector("#new-entry").addEventListener("click", resetEditor);
-document.querySelector("#diary-home").addEventListener("click", () => diaryDialog.close());
-document.querySelector("#diary-close").addEventListener("click", () => diaryDialog.close());
+document.querySelector("#diary-home").addEventListener("click", () => {
+  if (confirmDiscardChanges()) diaryDialog.close();
+});
+document.querySelector("#diary-close").addEventListener("click", () => {
+  if (confirmDiscardChanges()) diaryDialog.close();
+});
 diaryDialog.addEventListener("click", (event) => {
-  if (event.target === diaryDialog) diaryDialog.close();
+  if (event.target === diaryDialog && confirmDiscardChanges()) diaryDialog.close();
 });
 [entryTitle, entryBody].forEach((field) => field.addEventListener("input", markDirty));
 pageTheme.addEventListener("change", () => { setTheme(pageTheme.value); markDirty(); });
