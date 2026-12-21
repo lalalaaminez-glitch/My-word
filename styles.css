@@ -851,10 +851,10 @@ footer {padding:28px 0 22px;text-align:center;color:#ad958a;font-size:9px;letter
   .mailbox-layout {grid-template-columns:1fr;gap:10px}
   .mailbox-list {display:grid;grid-template-columns:1fr 1fr}
   .mailbox-letter {min-height:230px}
-  .mailbox-object {left:4%;bottom:8%}
+  .mailbox-object {left:25%;bottom:7%}
 }
 @media(max-width:390px) {
-  .mailbox-object {left:2%;bottom:7%;padding:6px 7px}
+  .mailbox-object {left:25%;bottom:7%;padding:6px 7px}
   .mailbox-icon {width:27px;height:24px;font-size:18px}
   .mailbox-list {grid-template-columns:1fr}
 }
