@@ -25,6 +25,10 @@ document.querySelectorAll("[data-room]").forEach((button) => {
       openSudoku();
       return;
     }
+    if (button.dataset.room === "planner") {
+      openPlanner();
+      return;
+    }
     roomTitle.textContent = room.title;
     roomIcon.textContent = room.icon;
     roomDescription.textContent = room.description;
@@ -579,4 +583,175 @@ document.addEventListener("keydown", (event) => {
     sudokuSelected = Math.max(0, Math.min(80, current + delta));
     renderSudokuBoard();
   }
+});
+
+
+// Planner v1: date-based tasks and daily habit check-ins, stored locally.
+const plannerDialog = document.querySelector("#planner-dialog");
+const plannerDateInput = document.querySelector("#planner-date");
+const plannerTaskForm = document.querySelector("#planner-task-form");
+const plannerHabitForm = document.querySelector("#planner-habit-form");
+const plannerTaskList = document.querySelector("#planner-task-list");
+const plannerHabitList = document.querySelector("#planner-habit-list");
+const plannerTaskEmpty = document.querySelector("#planner-task-empty");
+const plannerHabitEmpty = document.querySelector("#planner-habit-empty");
+const plannerStorageKey = "my-little-world-planner-v1";
+let plannerData = loadPlannerData();
+
+function localDateKey(date = new Date()) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return year + "-" + month + "-" + day;
+}
+
+function loadPlannerData() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(plannerStorageKey) || "{}");
+    return {
+      tasks: Array.isArray(saved.tasks) ? saved.tasks : [],
+      habits: Array.isArray(saved.habits) ? saved.habits : []
+    };
+  } catch {
+    return { tasks: [], habits: [] };
+  }
+}
+
+function savePlannerData() {
+  try {
+    localStorage.setItem(plannerStorageKey, JSON.stringify(plannerData));
+    return true;
+  } catch {
+    const note = document.querySelector(".planner-storage-note");
+    note.textContent = "Не получилось сохранить изменения: возможно, в браузере закончилось место.";
+    return false;
+  }
+}
+
+function selectedPlannerDate() {
+  return plannerDateInput.value || localDateKey();
+}
+
+function openPlanner() {
+  if (!plannerDateInput.value) plannerDateInput.value = localDateKey();
+  renderPlanner();
+  plannerDialog.showModal();
+}
+
+function renderPlanner() {
+  const date = selectedPlannerDate();
+  const dateObject = new Date(date + "T12:00:00");
+  const prettyDate = new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "long", weekday: "long" }).format(dateObject);
+  document.querySelector("#planner-date-title").textContent = prettyDate.charAt(0).toUpperCase() + prettyDate.slice(1) + " ♡";
+  const tasks = plannerData.tasks.filter((task) => task.date === date);
+  const completedTasks = tasks.filter((task) => task.done).length;
+  document.querySelector("#planner-task-count").textContent = completedTasks + " / " + tasks.length;
+  plannerTaskList.replaceChildren();
+  plannerTaskEmpty.hidden = tasks.length > 0;
+  tasks.sort((a, b) => Number(a.done) - Number(b.done)).forEach((task) => {
+    const item = document.createElement("div");
+    item.className = "planner-task-item" + (task.done ? " is-done" : "");
+    const check = document.createElement("input");
+    check.type = "checkbox";
+    check.checked = Boolean(task.done);
+    check.setAttribute("aria-label", "Отметить задачу выполненной");
+    check.addEventListener("change", () => {
+      task.done = check.checked;
+      savePlannerData();
+      renderPlanner();
+    });
+    const label = document.createElement("span");
+    label.className = "planner-task-text";
+    label.textContent = task.title;
+    const priority = document.createElement("span");
+    priority.className = "planner-priority " + task.priority;
+    priority.textContent = task.priority === "urgent" ? "срочно" : task.priority === "important" ? "важно" : "";
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "planner-remove";
+    remove.textContent = "×";
+    remove.setAttribute("aria-label", "Удалить задачу");
+    remove.addEventListener("click", () => {
+      plannerData.tasks = plannerData.tasks.filter((entry) => entry.id !== task.id);
+      savePlannerData();
+      renderPlanner();
+    });
+    item.append(check, label, priority, remove);
+    plannerTaskList.append(item);
+  });
+
+  const completedHabits = plannerData.habits.filter((habit) => Array.isArray(habit.days) && habit.days.includes(date)).length;
+  document.querySelector("#planner-habit-count").textContent = completedHabits + " / " + plannerData.habits.length;
+  plannerHabitList.replaceChildren();
+  plannerHabitEmpty.hidden = plannerData.habits.length > 0;
+  plannerData.habits.forEach((habit) => {
+    const item = document.createElement("label");
+    item.className = "planner-habit-item";
+    const check = document.createElement("input");
+    check.type = "checkbox";
+    check.checked = Array.isArray(habit.days) && habit.days.includes(date);
+    check.addEventListener("change", () => {
+      if (!Array.isArray(habit.days)) habit.days = [];
+      if (check.checked && !habit.days.includes(date)) habit.days.push(date);
+      if (!check.checked) habit.days = habit.days.filter((day) => day !== date);
+      savePlannerData();
+      renderPlanner();
+    });
+    const name = document.createElement("span");
+    name.textContent = habit.title;
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "planner-remove";
+    remove.textContent = "×";
+    remove.setAttribute("aria-label", "Удалить привычку");
+    remove.addEventListener("click", (event) => {
+      event.preventDefault();
+      plannerData.habits = plannerData.habits.filter((entry) => entry.id !== habit.id);
+      savePlannerData();
+      renderPlanner();
+    });
+    item.append(check, name, remove);
+    plannerHabitList.append(item);
+  });
+}
+
+plannerTaskForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const input = document.querySelector("#planner-task-input");
+  const title = input.value.trim();
+  if (!title) return;
+  plannerData.tasks.push({
+    id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
+    title,
+    date: selectedPlannerDate(),
+    priority: document.querySelector("#planner-task-priority").value,
+    done: false
+  });
+  input.value = "";
+  savePlannerData();
+  renderPlanner();
+  input.focus();
+});
+
+plannerHabitForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const input = document.querySelector("#planner-habit-input");
+  const title = input.value.trim();
+  if (!title) return;
+  plannerData.habits.push({
+    id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
+    title,
+    days: []
+  });
+  input.value = "";
+  savePlannerData();
+  renderPlanner();
+  input.focus();
+});
+
+plannerDateInput.addEventListener("change", renderPlanner);
+document.querySelector("#planner-home").addEventListener("click", () => plannerDialog.close());
+document.querySelector("#planner-close").addEventListener("click", () => plannerDialog.close());
+plannerDialog.addEventListener("click", (event) => {
+  if (event.target === plannerDialog) plannerDialog.close();
 });
