@@ -134,6 +134,44 @@
       </section>
     </div>
   </dialog>
+  <dialog id="sudoku-dialog" class="sudoku-dialog">
+    <div class="sudoku-topbar">
+      <button class="back-link" id="sudoku-home">← На карту</button>
+      <div class="sudoku-heading"><span class="eyebrow">A LITTLE BRAIN BREAK</span><h2>Судоку</h2></div>
+      <button class="dialog-close sudoku-x" id="sudoku-close" aria-label="Закрыть судоку">×</button>
+    </div>
+    <div class="sudoku-content">
+      <div class="sudoku-intro">
+        <p>Немного тишины, логики и времени для себя.</p>
+        <div class="sudoku-stats">
+          <div><small>ВРЕМЯ</small><strong id="sudoku-time">00:00</strong></div>
+          <div><small>ОШИБКИ</small><strong id="sudoku-mistakes">0 / 3</strong></div>
+          <div><small>ЗАПОЛНЕНО</small><strong id="sudoku-progress">0 / 81</strong></div>
+        </div>
+      </div>
+      <div class="sudoku-game-layout">
+        <section class="sudoku-board-wrap">
+          <div class="sudoku-board" id="sudoku-board" role="grid" aria-label="Поле судоку"></div>
+          <div class="sudoku-message" id="sudoku-message" aria-live="polite">Выбери клетку, а затем цифру.</div>
+        </section>
+        <aside class="sudoku-controls">
+          <label class="difficulty-label" for="sudoku-difficulty">Сложность</label>
+          <select id="sudoku-difficulty">
+            <option value="easy">Лёгкая</option><option value="medium" selected>Средняя</option><option value="hard">Сложная</option>
+          </select>
+          <div class="number-pad" id="sudoku-number-pad" aria-label="Выбор цифры"></div>
+          <div class="sudoku-tools">
+            <button type="button" id="sudoku-notes" class="sudoku-tool">✎ Заметки: выкл.</button>
+            <button type="button" id="sudoku-erase" class="sudoku-tool">⌫ Стереть</button>
+            <button type="button" id="sudoku-check" class="sudoku-tool">✓ Проверить</button>
+            <button type="button" id="sudoku-hint" class="sudoku-tool">✧ Подсказка</button>
+          </div>
+          <button type="button" id="sudoku-new" class="sudoku-new">Новая игра ♡</button>
+        </aside>
+      </div>
+      <p class="sudoku-footnote">Заметки помогают записывать возможные цифры. Ошибки считаются только при проверке или завершении клетки.</p>
+    </div>
+  </dialog>
   <script src="app.js"></script>
 </body>
 </html>
