@@ -413,3 +413,112 @@ footer {padding:28px 0 22px;text-align:center;color:#ad958a;font-size:9px;letter
   .library-reader-content { padding:20px 17px; }.library-reader-content h1 { font-size:25px; }.library-chapter-text { font-size:13px; }
   .library-reader-actions { flex-direction:column; }.library-reader-actions button { width:100%; }
 }
+
+
+/* Island map — softer illustrated town treatment */
+.world-map {
+  background:
+    radial-gradient(ellipse at 12% 84%, #cbded2 0 7%, transparent 7.5%),
+    radial-gradient(ellipse at 86% 76%, #d9e6d9 0 11%, transparent 11.5%),
+    radial-gradient(ellipse at 48% 48%, #f6eddf 0 36%, transparent 36.5%),
+    linear-gradient(145deg,#dce9df 0%,#e8eadc 46%,#dce8df 100%);
+  border-color:#d6c9b8;
+  box-shadow:inset 0 0 0 7px #fffaf080,inset 0 0 0 9px #d8cbb980,0 18px 38px #76594b12;
+}
+.world-map:before {
+  width:82%;height:88%;left:9%;top:7%;
+  background:
+    radial-gradient(ellipse at 22% 25%,#e5eddb 0 10%,transparent 10.5%),
+    radial-gradient(ellipse at 78% 68%,#e6eddf 0 14%,transparent 14.5%),
+    linear-gradient(135deg,#f5ead9,#f0e5d7);
+  border:2px solid #dfd0bc;
+  box-shadow:inset 0 0 0 5px #fff8e9a6,0 5px 15px #8b79621a;
+}
+.world-map:after {
+  width:48%;height:62%;right:-5%;bottom:-27%;
+  background:linear-gradient(145deg,#c8dedb,#d8e7df);
+  border:2px solid #b9d1ca;
+  box-shadow:inset 0 0 0 6px #edf5e6a8;
+}
+.map-path {
+  border-width:0;
+  background:none;
+  height:0;
+  border-top:4px dotted #c7a995;
+  opacity:.82;
+  filter:drop-shadow(0 1px 0 #fff8ed);
+}
+.path-one{width:62%;left:17%;top:52%;transform:rotate(-12deg)}
+.path-two{width:48%;left:38%;top:43%;transform:rotate(38deg)}
+.pond {
+  background:radial-gradient(ellipse at 35% 30%,#d9ece4 0 12%,transparent 13%),linear-gradient(145deg,#a9cbc7,#c1d9d0);
+  border:5px solid #e7eadb;
+  box-shadow:0 4px 0 #b5c8b7,0 8px 14px #667e7018;
+}
+.pond span{font-size:13px;text-shadow:0 1px 2px #7da49a}
+.tree {
+  color:#8fa889;
+  text-shadow:0 2px 0 #718e75,1px 3px 4px #63775a38;
+  filter:drop-shadow(0 2px 1px #fff8e8);
+}
+.map-label {
+  padding:5px 9px;
+  border:1px solid #e1d2c2;
+  border-radius:20px;
+  background:#fffaf0c9;
+  color:#9b8272;
+  font-size:8px;
+  letter-spacing:2.1px;
+}
+.place {
+  min-width:112px;
+  padding:11px 13px 10px;
+  border:1px solid #ddcabb;
+  border-radius:15px 15px 15px 5px;
+  background:linear-gradient(155deg,#fffdf7 0%,#fbf1e8 100%);
+  box-shadow:0 4px 0 #e8d9ca,0 8px 17px #73584918;
+}
+.place:before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:35px;height:8px;
+  left:50%;top:-5px;
+  transform:translateX(-50%);
+  border-radius:8px 8px 2px 2px;
+  background:#d8b8ad;
+  border:1px solid #cba99d;
+}
+.place:hover,.place:focus-visible {
+  transform:translateY(-5px);
+  box-shadow:0 5px 0 #e8d9ca,0 13px 22px #73584924;
+}
+.place-icon {
+  display:grid;
+  place-items:center;
+  width:37px;height:37px;
+  margin-bottom:2px;
+  border-radius:12px 12px 12px 4px;
+  background:#f4e4df;
+  color:#a8757d;
+  font-size:21px;
+}
+.place-diary .place-icon{background:#f4e3df}
+.place-sudoku .place-icon{background:#e8eddf;color:#7e9277}
+.place-articles .place-icon{background:#eee5d9;color:#9a8069}
+.place-planner .place-icon{background:#e7e8f0;color:#8883a0}
+.place-inspo .place-icon{background:#f5e3e8;color:#b77888}
+.place-library .place-icon{background:#eee4d9;color:#9b786d}
+.place strong{font-size:13px;color:#765c51}
+.place small{font-size:9px;letter-spacing:.15px}
+.map-stamp{padding:4px 8px;border:1px dashed #c9aa9c;border-radius:4px 10px 4px 10px;background:#fff9ef9c}
+@media(max-width:700px){
+  .place{min-width:94px;padding:8px 8px 9px}
+  .place-icon{width:33px;height:33px;font-size:19px}
+  .map-label{font-size:7px;padding:4px 7px}
+}
+@media(max-width:390px){
+  .place{min-width:88px;padding:7px 6px 8px}
+  .place strong{font-size:11px}
+  .place small{font-size:7px}
+}
