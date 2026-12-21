@@ -801,3 +801,60 @@ footer {padding:28px 0 22px;text-align:center;color:#ad958a;font-size:9px;letter
   .island-season-note {left:10px;bottom:10px;font-size:9px;padding:4px 8px}
   .season-decoration span {font-size:14px}
 }
+
+
+/* Interactive island mailbox */
+.map-object {
+  position:absolute;z-index:3;display:flex;flex-direction:column;align-items:center;gap:3px;
+  border:1px solid #d8b8a9;border-radius:10px 10px 10px 3px;padding:7px 10px 6px;
+  background:linear-gradient(145deg,#fffaf3,#f1dfd7);color:#89695f;
+  box-shadow:0 3px 0 #dfc9bd,0 7px 14px #73584918;cursor:pointer;
+  transition:transform .2s,box-shadow .2s;
+}
+.map-object:hover,.map-object:focus-visible {transform:translateY(-4px);box-shadow:0 4px 0 #dfc9bd,0 11px 18px #73584922;outline:2px solid #d7a8aa;outline-offset:3px}
+.mailbox-object {left:6%;bottom:23%}
+.mailbox-icon {display:grid;place-items:center;width:31px;height:27px;border-radius:5px;background:#d9aeb0;color:#fffaf4;font-size:20px;line-height:1}
+.map-object strong {font:600 10px "Playfair Display",serif}
+.mailbox-unread {position:absolute;right:-5px;top:-6px;min-width:16px;height:16px;padding:0 4px;border:2px solid #fffaf3;border-radius:10px;background:#bd7881;color:white;font:700 8px/12px "DM Sans",sans-serif;text-align:center}
+.mailbox-unread[hidden] {display:none}
+.world-map[data-time-of-day="night"] .map-object {background:linear-gradient(145deg,#f8f0f3,#e7dce8);box-shadow:0 3px 0 #d4c3d2,0 7px 14px #3d35451c}
+.world-map[data-season="winter"] .mailbox-icon {background:#9eafb0}
+.mailbox-dialog {width:min(720px,calc(100% - 28px));max-width:none;max-height:min(760px,calc(100% - 28px));padding:0;border:1px solid #e7d8ce;border-radius:16px;background:#fbf7f2;color:var(--ink);box-shadow:0 25px 90px #49372d38;overflow:auto}
+.mailbox-dialog::backdrop {background:#4a393266;backdrop-filter:blur(5px)}
+.mailbox-topbar {position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid var(--line);background:#fffaf5}
+.mailbox-topbar .eyebrow {margin:0 0 4px;font-size:8px}
+.mailbox-topbar h2 {margin:0;font-size:25px}
+.mailbox-topbar .dialog-close {position:static}
+.mailbox-content {padding:18px 22px 22px}
+.mailbox-intro {margin:0 0 15px;color:#a18a7e;font:italic 13px "Playfair Display",serif}
+.mailbox-layout {display:grid;grid-template-columns:minmax(210px,.85fr) minmax(0,1.3fr);gap:15px;min-height:300px}
+.mailbox-list {display:flex;flex-direction:column;gap:6px}
+.mailbox-letter-link {display:flex;align-items:center;gap:9px;width:100%;padding:10px;border:1px solid #ecdfd6;border-radius:8px;background:#fffaf6;text-align:left;cursor:pointer}
+.mailbox-letter-link.active {border-color:#d6aeb0;background:#f8edeb}
+.mailbox-list-symbol {display:grid;place-items:center;flex:0 0 30px;height:30px;border-radius:8px;background:#f2e4df;color:#ad7c80}
+.mailbox-list-copy {display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+.mailbox-list-copy strong {font:600 12px "Playfair Display",serif;color:#765c51}
+.mailbox-list-copy small {overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#a18b80;font-size:9px}
+.mailbox-status {color:#bd7881;font-style:normal;font-size:15px}
+.mailbox-status.is-read {color:#a9b39d;font-size:11px}
+.mailbox-letter {position:relative;min-width:0;padding:24px clamp(16px,3vw,30px);border:1px solid #e8d9cf;background:repeating-linear-gradient(#fffdf9 0,#fffdf9 30px,#f2e9e1 31px);box-shadow:0 4px 14px #7358490a}
+.mailbox-letter-stamp {display:grid;place-items:center;width:39px;height:39px;margin-bottom:16px;border:1px dashed #d4a9a9;border-radius:50%;color:#b87980;font-size:21px}
+.mailbox-letter>p:not(.mailbox-letter-body) {color:#9e887d;font:italic 12px "Playfair Display",serif}
+.mailbox-letter-from {margin:0 0 6px;color:#b17d83!important;font:700 8px "DM Sans",sans-serif!important;letter-spacing:1px;text-transform:uppercase}
+.mailbox-letter h3 {margin:0 0 14px;color:#72584f;font:600 20px "Playfair Display",serif}
+.mailbox-letter-body {margin:0;color:#806e64;font:12px/1.9 "Playfair Display",serif;white-space:pre-line}
+.mailbox-footnote {margin:14px 0 0;text-align:center;color:#b09a8e;font-size:9px}
+@media(max-width:600px) {
+  .mailbox-dialog {width:calc(100% - 12px);max-height:calc(100% - 12px);border-radius:12px}
+  .mailbox-topbar {padding:14px 16px}.mailbox-topbar h2 {font-size:22px}
+  .mailbox-content {padding:14px}
+  .mailbox-layout {grid-template-columns:1fr;gap:10px}
+  .mailbox-list {display:grid;grid-template-columns:1fr 1fr}
+  .mailbox-letter {min-height:230px}
+  .mailbox-object {left:4%;bottom:8%}
+}
+@media(max-width:390px) {
+  .mailbox-object {left:2%;bottom:7%;padding:6px 7px}
+  .mailbox-icon {width:27px;height:24px;font-size:18px}
+  .mailbox-list {grid-template-columns:1fr}
+}
