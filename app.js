@@ -37,6 +37,10 @@ document.querySelectorAll("[data-room]").forEach((button) => {
       openJournal();
       return;
     }
+    if (button.dataset.room === "library") {
+      openRomanceLibrary();
+      return;
+    }
     roomTitle.textContent = room.title;
     roomIcon.textContent = room.icon;
     roomDescription.textContent = room.description;
@@ -1154,3 +1158,226 @@ document.querySelector("#journal-close").addEventListener("click",()=>journalDia
 document.querySelector("#journal-article-close").addEventListener("click",()=>journalArticleDialog.close());
 journalDialog.addEventListener("click",(event)=>{if(event.target===journalDialog)journalDialog.close();});
 journalArticleDialog.addEventListener("click",(event)=>{if(event.target===journalArticleDialog)journalArticleDialog.close();});
+
+
+// Romance library: original short stories, chapter progress, bookmarks and notes.
+const romanceStories = [
+  {
+    id:"letters", title:"Письма между парами", subtitle:"Два человека, одна университетская библиотека и записки, которые случайно становятся важнее лекций.",
+    genre:"Университет", tropes:["Переписка","Медленное сближение","Счастливый финал"], mood:"Нежная романтика", chapters:[
+      {title:"Глава 1. Чужая закладка",text:[
+        "В библиотеке всегда пахло бумагой, пылью и чем-то сладким — кажется, кто-то каждый день приносил сюда ванильный кофе. Лера занимала одно и то же место у окна, раскладывала конспекты по цветам и старалась не замечать, что за соседним столом почти всегда сидит один и тот же парень.",
+        "В тот вторник между страницами её учебника обнаружилась маленькая записка: «Вы оставили здесь самое важное». Лера нахмурилась, проверила закладки и нашла ещё один листок. На нём было нарисовано смешное облако и написано: «Кажется, это ваше настроение перед экзаменом».",
+        "Она подняла глаза. Парень за соседним столом делал вид, что очень увлечён книгой. Но уголки его губ выдавали его с головой."
+      ]},
+      {title:"Глава 2. Ответ на полях",text:[
+        "На следующий день Лера вернулась с ответом. Она вложила записку в книгу, которую оставил сосед: «Моё настроение стало лучше. Но автор облака всё ещё не представился».",
+        "Ответ появился через десять минут: «Миша. Архитектура. Плохо рисую облака, зато умею находить свободные места у окна».",
+        "Они начали обмениваться короткими посланиями между занятиями. Сначала обсуждали книги и преподавателей, потом — любимые песни, смешные привычки и то, куда каждый мечтает уехать хотя бы на один день."
+      ]},
+      {title:"Глава 3. Не только записки",text:[
+        "В конце семестра библиотека закрывалась раньше обычного. Лера уже собирала вещи, когда Миша подошёл к её столу. В руках у него была та самая первая записка, аккуратно сложенная вчетверо.",
+        "«Я подумал, что пора познакомиться не через поля учебников», — сказал он. Лера улыбнулась: «А я подумала, что ты никогда не решишься».",
+        "Они вышли вместе в прохладный вечер. На улице моросил дождь, и Миша раскрыл зонт. Лера взяла его под руку, а записку оставила в книге — как начало истории, которую теперь они будут писать вместе."
+      ]}
+    ]
+  },
+  {
+    id:"summer", title:"Кофе на двоих", subtitle:"Случайная встреча в маленькой кофейне, общий плейлист и лето, которое никто не хотел отпускать.",
+    genre:"Современная романтика", tropes:["Случайная встреча","Общие интересы","Счастливый финал"], mood:"Тёплая история", chapters:[
+      {title:"Глава 1. Последний столик",text:[
+        "В маленькой кофейне у канала оставался только один свободный столик. Аня уже собиралась сесть, когда заметила на стуле чужой шарф и услышала: «Ой, простите, это моё место — точнее, мой шарф. Само место, конечно, общее».",
+        "Парень улыбнулся так искренне, что Аня не смогла удержаться от смеха. Его звали Илья, он ждал друга, который опаздывал уже двадцать минут, и совершенно не возражал против компании.",
+        "Они заказали кофе, а потом обнаружили, что оба слушают один и тот же маленький музыкальный проект, о котором почти никто не знал."
+      ]},
+      {title:"Глава 2. Плейлист",text:[
+        "На следующий день Илья прислал Ане ссылку на плейлист. В нём были песни для прогулок, для дождя и для тех вечеров, когда хочется смотреть на огни города.",
+        "Аня добавила туда три своих любимых трека и подписала один: «Для дороги домой». Илья ответил: «Тогда однажды давай пройдём её вместе».",
+        "Они стали встречаться после работы и учёбы. Иногда гуляли часами, иногда просто сидели в кофейне и делились новостями. Лето незаметно стало их общим маленьким секретом."
+      ]},
+      {title:"Глава 3. Дольше, чем лето",text:[
+        "В последний августовский вечер они снова пришли в ту кофейню. За окном шёл тёплый дождь, а в плейлисте играла та самая песня для дороги домой.",
+        "«Я не хочу, чтобы это закончилось вместе с летом», — сказал Илья. Аня посмотрела на него и ответила: «Тогда не будем заканчивать».",
+        "Они вышли на улицу под одним зонтом. Город пах дождём и свежей выпечкой, а впереди было ещё столько обычных дней, которые вдруг обещали стать особенными."
+      ]}
+    ]
+  }
+];
+const romanceStorageKey="my-little-world-romance-v1";
+const romanceLibraryDialog=document.querySelector("#library-dialog");
+const romanceReaderDialog=document.querySelector("#library-reader-dialog");
+const romanceGrid=document.querySelector("#library-story-grid");
+const romanceSearch=document.querySelector("#library-search");
+const romanceFilter=document.querySelector("#library-filter");
+let romanceState=loadRomanceState();
+let activeRomanceStory=null;
+let activeRomanceChapter=0;
+let activeRomanceGenre="Все";
+
+function loadRomanceState() {
+  try {
+    const saved=JSON.parse(localStorage.getItem(romanceStorageKey)||"{}");
+    return { progress:saved.progress&&typeof saved.progress==="object"?saved.progress:{}, favorites:Array.isArray(saved.favorites)?saved.favorites:[], bookmarks:saved.bookmarks&&typeof saved.bookmarks==="object"?saved.bookmarks:{}, notes:saved.notes&&typeof saved.notes==="object"?saved.notes:{} };
+  } catch { return {progress:{},favorites:[],bookmarks:{},notes:{}}; }
+}
+function saveRomanceState() {
+  try {
+    localStorage.setItem(romanceStorageKey,JSON.stringify(romanceState));
+    return true;
+  } catch {
+    window.alert("Не получилось сохранить изменения: возможно, в браузере закончилось место.");
+    return false;
+  }
+}
+function romanceProgress(story) {
+  const saved=romanceState.progress[story.id];
+  return saved&&Number.isInteger(saved.chapter)?saved.chapter:0;
+}
+function romanceIsFinished(story) {
+  const saved=romanceState.progress[story.id];
+  return Boolean(saved&&saved.finished);
+}
+function openRomanceLibrary() {
+  renderRomanceLibrary();
+  romanceLibraryDialog.showModal();
+}
+function renderRomanceLibrary() {
+  const genres=["Все",...new Set(romanceStories.map(story=>story.genre))];
+  const genreWrap=document.querySelector("#library-genres");
+  genreWrap.replaceChildren();
+  genres.forEach(genre=>{
+    const button=document.createElement("button");
+    button.type="button";
+    button.className="library-genre"+(genre===activeRomanceGenre?" active":"");
+    button.textContent=genre;
+    button.addEventListener("click",()=>{activeRomanceGenre=genre;renderRomanceLibrary();});
+    genreWrap.append(button);
+  });
+  const query=romanceSearch.value.trim().toLocaleLowerCase();
+  const filter=romanceFilter.value;
+  const filtered=romanceStories.filter(story=>{
+    const haystack=[story.title,story.subtitle,story.genre,...story.tropes].join(" ").toLocaleLowerCase();
+    const matchesGenre=activeRomanceGenre==="Все"||story.genre===activeRomanceGenre;
+    const matchesQuery=haystack.includes(query);
+    const progress=romanceState.progress[story.id];
+    const matchesFilter=filter==="all"||(filter==="favorites"&&romanceState.favorites.includes(story.id))||(filter==="finished"&&romanceIsFinished(story))||(filter==="reading"&&Boolean(progress)&&!progress.finished);
+    return matchesGenre&&matchesQuery&&matchesFilter;
+  });
+  romanceGrid.replaceChildren();
+  filtered.forEach(story=>{
+    const card=document.createElement("article");
+    card.className="library-story-card";
+    const cover=document.createElement("div");
+    cover.className="library-story-cover "+(story.id==="letters"?"cover-letters":"cover-summer");
+    const ornament=document.createElement("span");
+    ornament.textContent=story.id==="letters"?"✉":"☕";
+    const coverTitle=document.createElement("strong");
+    coverTitle.textContent=story.title;
+    const coverSub=document.createElement("small");
+    coverSub.textContent=story.mood;
+    cover.append(ornament,coverTitle,coverSub);
+    const info=document.createElement("div");
+    info.className="library-story-info";
+    const genre=document.createElement("span");
+    genre.className="planner-kicker";
+    genre.textContent=story.genre.toUpperCase();
+    const title=document.createElement("h3");
+    title.textContent=story.title;
+    const subtitle=document.createElement("p");
+    subtitle.textContent=story.subtitle;
+    const tags=document.createElement("div");
+    tags.className="library-story-tags";
+    story.tropes.forEach(trope=>{const tag=document.createElement("span");tag.textContent=trope;tags.append(tag);});
+    const footer=document.createElement("div");
+    footer.className="library-story-footer";
+    const status=document.createElement("span");
+    status.textContent=romanceIsFinished(story)?"Прочитано ✓":romanceState.progress[story.id]?"Продолжить чтение":"3 главы";
+    const favorite=document.createElement("button");
+    favorite.type="button";
+    favorite.textContent=romanceState.favorites.includes(story.id)?"♥":"♡";
+    favorite.setAttribute("aria-label","Добавить в избранное");
+    favorite.addEventListener("click",event=>{
+      event.stopPropagation();
+      romanceState.favorites=romanceState.favorites.includes(story.id)?romanceState.favorites.filter(id=>id!==story.id):[...romanceState.favorites,story.id];
+      saveRomanceState();renderRomanceLibrary();
+    });
+    footer.append(status,favorite);
+    info.append(genre,title,subtitle,tags,footer);
+    card.append(cover,info);
+    card.addEventListener("click",()=>openRomanceReader(story.id));
+    romanceGrid.append(card);
+  });
+  document.querySelector("#library-empty").hidden=filtered.length>0;
+  document.querySelector("#library-reading-count").textContent=Object.entries(romanceState.progress).filter(([id,value])=>value&&!value.finished).length;
+}
+function openRomanceReader(id) {
+  activeRomanceStory=romanceStories.find(story=>story.id===id);
+  if(!activeRomanceStory)return;
+  const saved=romanceState.progress[id];
+  const bookmark=romanceState.bookmarks[id];
+  activeRomanceChapter=bookmark!==undefined?bookmark:(saved&&Number.isInteger(saved.chapter)?saved.chapter:0);
+  activeRomanceChapter=Math.max(0,Math.min(activeRomanceStory.chapters.length-1,activeRomanceChapter));
+  renderRomanceChapter();
+  romanceReaderDialog.showModal();
+}
+function renderRomanceChapter() {
+  const story=activeRomanceStory;
+  if(!story)return;
+  const chapter=story.chapters[activeRomanceChapter];
+  document.querySelector("#library-reader-meta").textContent=story.genre+" · "+story.mood;
+  document.querySelector("#library-reader-title").textContent=story.title;
+  document.querySelector("#library-reader-subtitle").textContent=story.subtitle;
+  document.querySelector("#library-chapter-count").textContent=chapter.title;
+  const article=document.querySelector("#library-chapter-text");
+  article.replaceChildren();
+  chapter.text.forEach(paragraph=>{const p=document.createElement("p");p.textContent=paragraph;article.append(p);});
+  document.querySelector("#library-prev-chapter").disabled=activeRomanceChapter===0;
+  document.querySelector("#library-next-chapter").textContent=activeRomanceChapter===story.chapters.length-1?"Завершить ♡":"Дальше →";
+  document.querySelector("#library-progress-fill").style.width=((activeRomanceChapter+1)/story.chapters.length*100)+"%";
+  document.querySelector("#library-bookmark").textContent=romanceState.bookmarks[story.id]===activeRomanceChapter?"♥ Закладка сохранена":"♡ Сохранить закладку";
+  document.querySelector("#library-favorite").textContent=romanceState.favorites.includes(story.id)?"♥ В избранном":"♡ В избранное";
+  document.querySelector("#library-note-input").value=romanceState.notes[story.id]||"";
+  romanceState.progress[story.id]={chapter:activeRomanceChapter,finished:false};
+  saveRomanceState();
+}
+document.querySelector("#library-prev-chapter").addEventListener("click",()=>{
+  if(!activeRomanceStory||activeRomanceChapter===0)return;
+  activeRomanceChapter--;renderRomanceChapter();
+});
+document.querySelector("#library-next-chapter").addEventListener("click",()=>{
+  if(!activeRomanceStory)return;
+  if(activeRomanceChapter<activeRomanceStory.chapters.length-1){activeRomanceChapter++;renderRomanceChapter();}
+  else{
+    romanceState.progress[activeRomanceStory.id]={chapter:activeRomanceChapter,finished:true};
+    saveRomanceState();
+    romanceReaderDialog.close();
+    renderRomanceLibrary();
+  }
+});
+document.querySelector("#library-bookmark").addEventListener("click",()=>{
+  if(!activeRomanceStory)return;
+  if(romanceState.bookmarks[activeRomanceStory.id]===activeRomanceChapter)delete romanceState.bookmarks[activeRomanceStory.id];
+  else romanceState.bookmarks[activeRomanceStory.id]=activeRomanceChapter;
+  saveRomanceState();renderRomanceChapter();
+});
+document.querySelector("#library-favorite").addEventListener("click",()=>{
+  if(!activeRomanceStory)return;
+  const id=activeRomanceStory.id;
+  romanceState.favorites=romanceState.favorites.includes(id)?romanceState.favorites.filter(item=>item!==id):[...romanceState.favorites,id];
+  saveRomanceState();renderRomanceChapter();
+});
+document.querySelector("#library-save-note").addEventListener("click",()=>{
+  if(!activeRomanceStory)return;
+  romanceState.notes[activeRomanceStory.id]=document.querySelector("#library-note-input").value;
+  saveRomanceState();
+  document.querySelector("#library-save-note").textContent="Сохранено ✓";
+  window.setTimeout(()=>{document.querySelector("#library-save-note").textContent="Сохранить заметку";},1400);
+});
+romanceSearch.addEventListener("input",renderRomanceLibrary);
+romanceFilter.addEventListener("change",renderRomanceLibrary);
+document.querySelector("#library-home").addEventListener("click",()=>romanceLibraryDialog.close());
+document.querySelector("#library-close").addEventListener("click",()=>romanceLibraryDialog.close());
+document.querySelector("#library-reader-back").addEventListener("click",()=>{romanceReaderDialog.close();renderRomanceLibrary();});
+document.querySelector("#library-reader-close").addEventListener("click",()=>romanceReaderDialog.close());
+romanceLibraryDialog.addEventListener("click",event=>{if(event.target===romanceLibraryDialog)romanceLibraryDialog.close();});
+romanceReaderDialog.addEventListener("click",event=>{if(event.target===romanceReaderDialog)romanceReaderDialog.close();});
