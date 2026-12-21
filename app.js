@@ -1665,16 +1665,16 @@ renderBenchNotes();
 // Island calendar: fictional birthdays and seasonal celebrations for the six companions.
 const islandCalendarDialog = document.querySelector("#island-calendar-dialog");
 const islandCalendarEvents = [
-  { month:0, day:12, type:"birthday", title:"День рождения Пуговки", detail:"Пуговка любит бумажные гирлянды, клубничный чай и новые чистые блокноты. Оставь ей маленькое сердечко ♡" },
+  { month:0, day:12, type:"birthday", title:"День рождения Пуговки", detail:"Пуговка любит бумажные гирлянды, клубничный чай и новые чистые блокноты. Оставь ей маленькое сердечко ♡", giftFrom:"Пуговка", giftTitle:"Набор маленьких сердечек", giftMessage:"Я собрала для тебя немного нежности на каждый день. Пусть даже самая обычная страничка иногда напоминает, что ты заслуживаешь заботы. Обнимаю! ♡", giftReward:"♡ ୨୧ ♡  Маленький набор сердечных наклеек" },
   { month:1, day:8, type:"festival", title:"Фестиваль бумажных фонариков", detail:"Вечером жители зажигают мягкие огоньки и развешивают записки с добрыми пожеланиями." },
-  { month:2, day:21, type:"birthday", title:"День рождения Бусинки", detail:"Сегодня остров украшают бантиками и цветами. Бусинка приглашает всех устроить маленький праздник красоты 🎀" },
-  { month:3, day:14, type:"birthday", title:"День рождения Читти", detail:"День любопытства! Читти предлагает выбрать новую тему, узнать один необычный факт и поделиться им с друзьями." },
+  { month:2, day:21, type:"birthday", title:"День рождения Бусинки", detail:"Сегодня остров украшают бантиками и цветами. Бусинка приглашает всех устроить маленький праздник красоты 🎀", giftFrom:"Бусинка", giftTitle:"Бантик на удачу", giftMessage:"Я выбрала для тебя самый нежный бантик! Пусть он напоминает: красота живёт не только в идеальных вещах, но и в маленьких деталях, которые радуют именно тебя.", giftReward:"୨୧  Коллекционный бантик и цветочек  ✿" },
+  { month:3, day:14, type:"birthday", title:"День рождения Читти", detail:"День любопытства! Читти предлагает выбрать новую тему, узнать один необычный факт и поделиться им с друзьями.", giftFrom:"Читти", giftTitle:"Карточка любопытства", giftMessage:"Маленький факт для тебя: у осьминога три сердца, а его кровь имеет голубоватый оттенок. Мир такой удивительный — надеюсь, сегодня ты найдёшь ещё что-нибудь, от чего захочется сказать «ого!»", giftReward:"✧  Коллекционная карточка «Ого, вот это факт!»" },
   { month:4, day:1, type:"festival", title:"Первый пикник весны", detail:"На поляне расстилают клетчатые пледы, собирают цветы и встречают тёплые дни." },
-  { month:5, day:18, type:"birthday", title:"День рождения Пикселя", detail:"Пиксель устраивает дружеский турнир головоломок. Главное правило — играть в своё удовольствие." },
+  { month:5, day:18, type:"birthday", title:"День рождения Пикселя", detail:"Пиксель устраивает дружеский турнир головоломок. Главное правило — играть в своё удовольствие.", giftFrom:"Пиксель", giftTitle:"Талисман спокойной игры", giftMessage:"Я знаю секрет: хорошая головоломка не обязана решаться с первой попытки. Сделай вдох, посмотри на неё под другим углом — и не забывай хвалить себя за старание!", giftReward:"▦  Талисман «Одна клеточка за раз»" },
   { month:6, day:7, type:"festival", title:"Ночь светлячков", detail:"После заката на острове появляются светлячки. Можно загадать желание и посмотреть на звёзды." },
-  { month:7, day:22, type:"birthday", title:"День рождения Крошки", detail:"Крошка любит списки и маленькие планы. Сегодня каждый пишет одно доброе обещание самому себе." },
+  { month:7, day:22, type:"birthday", title:"День рождения Крошки", detail:"Крошка любит списки и маленькие планы. Сегодня каждый пишет одно доброе обещание самому себе.", giftFrom:"Крошка", giftTitle:"Список маленьких радостей", giftMessage:"Вот тебе три нежных напоминания на сегодня: выпить что-нибудь вкусное, сделать один маленький шаг к своей цели и оставить время просто для себя. Остальное подождёт!", giftReward:"☑  Мини-чек-лист заботы о себе" },
   { month:8, day:16, type:"festival", title:"Ярмарка осенних находок", detail:"Жители обмениваются книгами, открытками, засушенными листьями и уютными идеями." },
-  { month:9, day:5, type:"birthday", title:"День рождения Ромашки", detail:"Ромашка зовёт всех на чай с историями. Каждый приносит любимую цитату или счастливый финал." },
+  { month:9, day:5, type:"birthday", title:"День рождения Ромашки", detail:"Ромашка зовёт всех на чай с историями. Каждый приносит любимую цитату или счастливый финал.", giftFrom:"Ромашка", giftTitle:"Закладка для счастливых историй", giftMessage:"«Пусть в твоей истории всегда найдётся место для нежности, случайных чудес и счастливых глав». Береги свои любимые сюжеты — и не забывай, что твоя собственная история тоже продолжается.", giftReward:"♡  Закладка «Ещё одна прекрасная глава»" },
   { month:10, day:19, type:"festival", title:"Вечер тёплых писем", detail:"Самое время написать кому-нибудь несколько добрых строк — даже если отправлять письмо не обязательно." },
   { month:11, day:24, type:"festival", title:"Зимний вечер желаний", detail:"На площади зажигаются огоньки, а жители записывают мечты на следующий год." }
 ];
@@ -1798,3 +1798,68 @@ function updateIslandCelebration() {
 }
 updateIslandCelebration();
 
+
+
+// Birthday keepsakes can be collected once per birthday date and year.
+const islandGiftDialog = document.querySelector("#island-gift-dialog");
+const islandGiftOpen = document.querySelector("#island-gift-open");
+const islandGiftClose = document.querySelector("#island-gift-close");
+const islandGiftFrom = document.querySelector("#island-gift-from");
+const islandGiftTitle = document.querySelector("#island-gift-title");
+const islandGiftMessage = document.querySelector("#island-gift-message");
+const islandGiftReward = document.querySelector("#island-gift-reward");
+const islandGiftClaim = document.querySelector("#island-gift-claim");
+const islandGiftStorageKey = "my-little-world-gifts-v1";
+let activeIslandGift = null;
+let activeIslandGiftKey = "";
+
+function readIslandGifts() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(islandGiftStorageKey) || "[]");
+    return Array.isArray(saved) ? saved.filter(item => typeof item === "string") : [];
+  } catch {
+    return [];
+  }
+}
+function refreshIslandGiftButton() {
+  const today = new Date();
+  const birthday = eventsForCalendarDate(today).find(event => event.type === "birthday" && event.giftFrom);
+  islandGiftOpen.hidden = !birthday;
+  if (!birthday) return;
+  const giftKey = today.getFullYear() + "-" + String(today.getMonth()+1).padStart(2,"0") + "-" + String(today.getDate()).padStart(2,"0");
+  islandGiftOpen.textContent = readIslandGifts().includes(giftKey) ? "Посмотреть подарок ♡" : "Открыть подарок ♡";
+}
+function openIslandGift() {
+  const today = new Date();
+  activeIslandGift = eventsForCalendarDate(today).find(event => event.type === "birthday" && event.giftFrom);
+  if (!activeIslandGift) return;
+  activeIslandGiftKey = today.getFullYear() + "-" + String(today.getMonth()+1).padStart(2,"0") + "-" + String(today.getDate()).padStart(2,"0");
+  islandGiftFrom.textContent = "С любовью, " + activeIslandGift.giftFrom;
+  islandGiftTitle.textContent = activeIslandGift.giftTitle;
+  islandGiftMessage.textContent = activeIslandGift.giftMessage;
+  islandGiftReward.textContent = activeIslandGift.giftReward;
+  const alreadyClaimed = readIslandGifts().includes(activeIslandGiftKey);
+  islandGiftClaim.disabled = alreadyClaimed;
+  islandGiftClaim.textContent = alreadyClaimed ? "Подарок уже сохранён ✧" : "Сохранить подарок ♡";
+  islandGiftDialog.showModal();
+}
+islandGiftOpen.addEventListener("click", openIslandGift);
+islandGiftClose.addEventListener("click", () => islandGiftDialog.close());
+islandGiftDialog.addEventListener("click", event => {
+  if (event.target === islandGiftDialog) islandGiftDialog.close();
+});
+islandGiftClaim.addEventListener("click", () => {
+  if (!activeIslandGift || !activeIslandGiftKey) return;
+  const gifts = readIslandGifts();
+  if (gifts.includes(activeIslandGiftKey)) return;
+  gifts.push(activeIslandGiftKey);
+  try {
+    localStorage.setItem(islandGiftStorageKey, JSON.stringify(gifts));
+    islandGiftClaim.disabled = true;
+    islandGiftClaim.textContent = "Подарок сохранён ✧";
+    islandGiftOpen.textContent = "Посмотреть подарок ♡";
+  } catch {
+    islandGiftClaim.textContent = "Не удалось сохранить — попробуй ещё раз";
+  }
+});
+refreshIslandGiftButton();
