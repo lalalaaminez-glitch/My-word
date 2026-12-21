@@ -652,3 +652,75 @@ footer {padding:28px 0 22px;text-align:center;color:#ad958a;font-size:9px;letter
   .world-map .tree-three,.world-map .pond span:first-child,
   .world-map .pond span:last-child { animation:none!important; }
 }
+
+
+/* The island changes its palette with the visitor's local time */
+.island-time-note {
+  position:absolute;
+  z-index:1;
+  left:50%;top:7%;
+  transform:translateX(-50%);
+  padding:6px 12px;
+  border:1px solid #e3d3c3;
+  border-radius:20px;
+  background:#fffaf0d9;
+  color:#987e70;
+  font:italic 11px "Playfair Display",serif;
+  white-space:nowrap;
+  box-shadow:0 3px 10px #6c574314;
+  transition:background .8s ease,color .8s ease,border-color .8s ease;
+}
+.world-map[data-time-of-day="morning"] {
+  background:
+    radial-gradient(ellipse at 83% 18%,#fff0c966 0 11%,transparent 24%),
+    radial-gradient(ellipse at 12% 84%,#cbded2 0 7%,transparent 7.5%),
+    linear-gradient(145deg,#e9e9df 0%,#f0e5d9 48%,#dce9df 100%);
+}
+.world-map[data-time-of-day="morning"] .sun {color:#e4b96f;text-shadow:0 0 18px #f7d99a}
+.world-map[data-time-of-day="morning"] .cloud {color:#fffdf5}
+.world-map[data-time-of-day="morning"] .island-time-note {background:#fffaf0e8}
+.world-map[data-time-of-day="day"] {
+  background:
+    radial-gradient(ellipse at 83% 18%,#fff5cf88 0 10%,transparent 23%),
+    radial-gradient(ellipse at 12% 84%,#cbded2 0 7%,transparent 7.5%),
+    linear-gradient(145deg,#dce9df 0%,#e8eadc 46%,#dce8df 100%);
+}
+.world-map[data-time-of-day="day"] .sun {color:#d9ad5e;text-shadow:0 0 15px #f5d58d}
+.world-map[data-time-of-day="evening"] {
+  background:
+    radial-gradient(ellipse at 84% 17%,#f3bd9c88 0 12%,transparent 28%),
+    linear-gradient(145deg,#e9d9d4 0%,#eedbcf 45%,#d9dfd7 100%);
+}
+.world-map[data-time-of-day="evening"]:before {
+  background:
+    radial-gradient(ellipse at 22% 25%,#e8e4d7 0 10%,transparent 10.5%),
+    linear-gradient(135deg,#f3e1d5,#e9d9d2);
+}
+.world-map[data-time-of-day="evening"] .sun {color:#d98e78;text-shadow:0 0 18px #f3b99d}
+.world-map[data-time-of-day="evening"] .cloud {color:#fff0e8}
+.world-map[data-time-of-day="evening"] .island-time-note {background:#fff1e8e8;color:#98736c;border-color:#e6c6b7}
+.world-map[data-time-of-day="night"] {
+  background:
+    radial-gradient(circle at 16% 18%,#fff5d8 0 1px,transparent 2px),
+    radial-gradient(circle at 27% 30%,#fff5d8 0 1px,transparent 2px),
+    radial-gradient(circle at 73% 24%,#fff5d8 0 1px,transparent 2px),
+    radial-gradient(circle at 88% 40%,#fff5d8 0 1px,transparent 2px),
+    radial-gradient(ellipse at 84% 16%,#c2b9d988 0 12%,transparent 28%),
+    linear-gradient(145deg,#c8c9d6 0%,#d9d2dc 48%,#c7d8d1 100%);
+}
+.world-map[data-time-of-day="night"]:before {
+  background:
+    radial-gradient(ellipse at 22% 25%,#d8dfd7 0 10%,transparent 10.5%),
+    linear-gradient(135deg,#e7dfdc,#ddd9e4);
+}
+.world-map[data-time-of-day="night"]:after {background:linear-gradient(145deg,#aebfc2,#c3d2cb);border-color:#aabdc0}
+.world-map[data-time-of-day="night"] .sun {color:#fff0bd;text-shadow:0 0 18px #fff0bd;animation:island-sun-glow 14s ease-in-out infinite}
+.world-map[data-time-of-day="night"] .cloud {color:#f5f0f7;opacity:.72}
+.world-map[data-time-of-day="night"] .island-time-note {background:#f2edf5e8;color:#786e8b;border-color:#c9bfd2}
+.world-map[data-time-of-day="night"] .map-label {background:#f6f0e8d9;color:#82768a}
+.world-map[data-time-of-day="night"] .place {background:linear-gradient(155deg,#fffaf4,#f0e8ef);box-shadow:0 4px 0 #d9cbd9,0 8px 17px #3d35451c}
+.world-map[data-time-of-day="night"] .place:before {background:#c9b2c2;border-color:#bda4b6}
+.world-map[data-time-of-day="night"] .map-stamp {color:#887b91;border-color:#bdb0c3;background:#f7f1e8d9}
+@media(max-width:700px) {
+  .island-time-note {top:7%;font-size:10px;padding:5px 9px}
+}
