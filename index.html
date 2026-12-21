@@ -85,6 +85,55 @@
     <div class="coming-soon"><span>✧</span> Эта комната пока обустраивается. Скоро здесь появится что-то особенное.</div>
     <button class="back-button" id="back-button">Вернуться на карту</button>
   </dialog>
+  <dialog id="diary-dialog" class="diary-dialog">
+    <div class="diary-topline">
+      <button class="back-link" id="diary-home">← На карту</button>
+      <span class="eyebrow">YOUR PRIVATE PAGES</span>
+      <button class="dialog-close diary-x" id="diary-close" aria-label="Закрыть дневник">×</button>
+    </div>
+    <div class="diary-layout">
+      <aside class="diary-entries">
+        <div class="diary-aside-heading"><div><p class="eyebrow">LITTLE MEMORIES</p><h2>Мои записи</h2></div><button class="new-entry-button" id="new-entry" aria-label="Новая запись">+</button></div>
+        <input class="entry-search" id="entry-search" type="search" placeholder="Найти запись..." />
+        <div id="entry-list" class="entry-list"></div>
+        <p class="diary-storage-note">♡ Записи сохраняются на этом устройстве.</p>
+      </aside>
+      <section class="diary-editor">
+        <div class="editor-heading"><div><p class="eyebrow">A PAGE FOR YOUR THOUGHTS</p><h1 id="editor-heading">Новая страница</h1></div><span class="save-state" id="save-state">Не сохранено</span></div>
+        <div class="editor-toolbar">
+          <button type="button" class="tool-button" data-insert="♡" title="Добавить сердечко">♡</button>
+          <button type="button" class="tool-button" data-insert="✿" title="Добавить цветочек">✿</button>
+          <button type="button" class="tool-button" data-insert="୨୧" title="Добавить бантик">୨୧</button>
+          <span class="toolbar-divider"></span>
+          <label class="theme-label" for="page-theme">Цвет страницы</label>
+          <select id="page-theme" aria-label="Цвет страницы">
+            <option value="paper">Сливочный</option><option value="blush">Розовый</option><option value="lavender">Лавандовый</option><option value="sage">Шалфей</option>
+          </select>
+          <span class="toolbar-spacer"></span>
+          <label class="photo-button" for="page-photo">＋ Фото</label><input id="page-photo" type="file" accept="image/*" hidden />
+        </div>
+        <div class="template-row">
+          <span>Начать с шаблона:</span>
+          <button type="button" data-template="free">Чистая страница</button>
+          <button type="button" data-template="day">Мой день</button>
+          <button type="button" data-template="gratitude">Благодарность</button>
+          <button type="button" data-template="memory">Воспоминание</button>
+        </div>
+        <article class="paper-page" id="paper-page">
+          <input id="entry-title" class="entry-title" maxlength="90" placeholder="Название твоей страницы..." />
+          <div class="paper-date" id="paper-date"></div>
+          <textarea id="entry-body" class="entry-body" placeholder="Пиши всё, что хочется. Это место только для тебя..."></textarea>
+          <div id="photo-preview" class="photo-preview"></div>
+          <div class="paper-footer">a little piece of my world <span>♡</span></div>
+        </article>
+        <div class="editor-actions">
+          <button type="button" class="delete-entry" id="delete-entry">Удалить запись</button>
+          <span class="editor-hint">Твои мысли останутся здесь.</span>
+          <button type="button" class="save-entry" id="save-entry">Сохранить страницу ♡</button>
+        </div>
+      </section>
+    </div>
+  </dialog>
   <script src="app.js"></script>
 </body>
 </html>
