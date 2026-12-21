@@ -241,6 +241,34 @@
       <p class="inspiration-storage-note">Коллекции сохраняются в браузере на этом устройстве.</p>
     </div>
   </dialog>
+\n
+  <dialog id="journal-dialog" class="journal-dialog">
+    <div class="journal-topbar">
+      <button class="back-link" id="journal-home">← На карту</button>
+      <div class="journal-heading"><span class="eyebrow">A LITTLE DAILY DISCOVERY</span><h2>Журнал открытий</h2></div>
+      <button class="dialog-close" id="journal-close" aria-label="Закрыть">×</button>
+    </div>
+    <div class="journal-content">
+      <div class="journal-welcome">
+        <div><span class="planner-kicker">ЧИТАЙ, УЗНАВАЙ, СОХРАНЯЙ</span><h3>Мир полон интересного ♡</h3><p>Небольшие истории и идеи для любопытного ума.</p></div>
+        <div class="journal-reading-count"><strong id="journal-read-count">0</strong><small>ПРОЧИТАНО</small></div>
+      </div>
+      <div class="journal-toolbar">
+        <input id="journal-search" type="search" placeholder="Найти статью или тему…" aria-label="Поиск статей">
+        <select id="journal-filter" aria-label="Фильтр статей"><option value="all">Все статьи</option><option value="unread">Не прочитано</option><option value="read">Прочитано</option><option value="saved">Избранное</option></select>
+      </div>
+      <div class="journal-categories" id="journal-categories"></div>
+      <div class="journal-featured" id="journal-featured"></div>
+      <div class="journal-results-head"><span class="planner-kicker">YOUR LITTLE LIBRARY</span><span id="journal-results-count">0 материалов</span></div>
+      <div class="journal-article-grid" id="journal-article-grid"></div>
+      <p class="journal-empty" id="journal-empty" hidden>Пока ничего не нашлось. Попробуй другую тему или поисковый запрос ♡</p>
+    </div>
+  </dialog>
+  <dialog id="journal-article-dialog" class="journal-article-dialog">
+    <div class="journal-article-top"><span class="planner-kicker">A LITTLE DISCOVERY</span><button class="dialog-close" id="journal-article-close" aria-label="Закрыть">×</button></div>
+    <article id="journal-article-body" class="journal-article-body"></article>
+    <div class="journal-article-actions"><button id="journal-article-save" type="button">♡ В избранное</button><button id="journal-article-mark" type="button">Отметить прочитанным ✓</button></div>
+  </dialog>
 \n  <script src="app.js"></script>
 </body>
 </html>
