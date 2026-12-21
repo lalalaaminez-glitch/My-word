@@ -29,6 +29,10 @@ document.querySelectorAll("[data-room]").forEach((button) => {
       openPlanner();
       return;
     }
+    if (button.dataset.room === "inspiration") {
+      openInspiration();
+      return;
+    }
     roomTitle.textContent = room.title;
     roomIcon.textContent = room.icon;
     roomDescription.textContent = room.description;
@@ -754,4 +758,188 @@ document.querySelector("#planner-home").addEventListener("click", () => plannerD
 document.querySelector("#planner-close").addEventListener("click", () => plannerDialog.close());
 plannerDialog.addEventListener("click", (event) => {
   if (event.target === plannerDialog) plannerDialog.close();
+});
+
+
+// Inspiration room: personal image boards with local uploads.
+const inspirationDialog = document.querySelector("#inspiration-dialog");
+const inspirationTabs = document.querySelector("#inspiration-board-tabs");
+const inspirationGrid = document.querySelector("#inspiration-grid");
+const inspirationEmpty = document.querySelector("#inspiration-empty");
+const inspirationImageInput = document.querySelector("#inspiration-image");
+const inspirationCaptionInput = document.querySelector("#inspiration-caption");
+const inspirationStorageKey = "my-little-world-inspiration-v1";
+const starterBoards = [
+  { id: "outfits", title: "Образы", items: [] },
+  { id: "beauty", title: "Красота", items: [] },
+  { id: "interiors", title: "Интерьеры", items: [] },
+  { id: "little-things", title: "Маленькие радости", items: [] }
+];
+let inspirationData = loadInspirationData();
+let activeInspirationBoard = inspirationData.boards[0]?.id || "outfits";
+let pendingInspirationImage = "";
+
+function loadInspirationData() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(inspirationStorageKey) || "null");
+    if (saved && Array.isArray(saved.boards) && saved.boards.length) {
+      return { boards: saved.boards.map((board) => ({
+        id: String(board.id),
+        title: String(board.title || "Моя доска"),
+        items: Array.isArray(board.items) ? board.items : []
+      })) };
+    }
+  } catch {}
+  return { boards: starterBoards.map((board) => ({ ...board, items: [] })) };
+}
+
+function saveInspirationData() {
+  try {
+    localStorage.setItem(inspirationStorageKey, JSON.stringify(inspirationData));
+    document.querySelector(".inspiration-storage-note").textContent = "Все изменения сохранены ♡";
+    return true;
+  } catch {
+    document.querySelector(".inspiration-storage-note").textContent = "Не хватило места в браузере. Попробуй добавить изображение меньшего размера.";
+    return false;
+  }
+}
+
+function activeInspiration() {
+  return inspirationData.boards.find((board) => board.id === activeInspirationBoard);
+}
+
+function openInspiration() {
+  if (!activeInspiration()) activeInspirationBoard = inspirationData.boards[0].id;
+  renderInspiration();
+  inspirationDialog.showModal();
+}
+
+function renderInspiration() {
+  inspirationTabs.replaceChildren();
+  inspirationData.boards.forEach((board) => {
+    const tab = document.createElement("button");
+    tab.type = "button";
+    tab.className = "inspiration-tab" + (board.id === activeInspirationBoard ? " active" : "");
+    tab.textContent = board.title;
+    tab.addEventListener("click", () => {
+      activeInspirationBoard = board.id;
+      pendingInspirationImage = "";
+      inspirationImageInput.value = "";
+      inspirationCaptionInput.value = "";
+      renderInspiration();
+    });
+    inspirationTabs.append(tab);
+  });
+
+  const board = activeInspiration();
+  if (!board) return;
+  document.querySelector("#inspiration-board-title").textContent = board.title;
+  document.querySelector("#inspiration-delete-board").disabled = inspirationData.boards.length <= 1;
+  inspirationGrid.replaceChildren();
+  inspirationEmpty.hidden = board.items.length > 0;
+  board.items.forEach((item) => {
+    const card = document.createElement("article");
+    card.className = "inspiration-card";
+    const image = document.createElement("img");
+    image.src = item.image;
+    image.alt = item.caption || "Изображение из коллекции";
+    image.loading = "lazy";
+    const footer = document.createElement("div");
+    footer.className = "inspiration-card-footer";
+    const caption = document.createElement("span");
+    caption.textContent = item.caption || "Без подписи";
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.textContent = "×";
+    remove.setAttribute("aria-label", "Удалить изображение");
+    remove.addEventListener("click", () => {
+      board.items = board.items.filter((entry) => entry.id !== item.id);
+      saveInspirationData();
+      renderInspiration();
+    });
+    footer.append(caption, remove);
+    card.append(image, footer);
+    inspirationGrid.append(card);
+  });
+}
+
+document.querySelector("#inspiration-add-board").addEventListener("click", () => {
+  const title = window.prompt("Как назовём новую доску?");
+  if (!title || !title.trim()) return;
+  const cleanTitle = title.trim().slice(0, 32);
+  if (inspirationData.boards.some((board) => board.title.toLocaleLowerCase() === cleanTitle.toLocaleLowerCase())) {
+    window.alert("Доска с таким названием уже есть.");
+    return;
+  }
+  const id = crypto.randomUUID ? crypto.randomUUID() : String(Date.now());
+  inspirationData.boards.push({ id, title: cleanTitle, items: [] });
+  activeInspirationBoard = id;
+  saveInspirationData();
+  renderInspiration();
+});
+
+document.querySelector("#inspiration-delete-board").addEventListener("click", () => {
+  if (inspirationData.boards.length <= 1) return;
+  const board = activeInspiration();
+  if (!window.confirm('Удалить доску «' + board.title + '» вместе со всеми изображениями?')) return;
+  inspirationData.boards = inspirationData.boards.filter((entry) => entry.id !== board.id);
+  activeInspirationBoard = inspirationData.boards[0].id;
+  saveInspirationData();
+  renderInspiration();
+});
+
+inspirationImageInput.addEventListener("change", () => {
+  const file = inspirationImageInput.files?.[0];
+  pendingInspirationImage = "";
+  if (!file) return;
+  if (!file.type.startsWith("image/")) {
+    window.alert("Пожалуйста, выбери файл изображения.");
+    inspirationImageInput.value = "";
+    return;
+  }
+  if (file.size > 1_500_000) {
+    window.alert("Изображение слишком большое. Выбери файл до 1,5 МБ, чтобы не переполнять хранилище.");
+    inspirationImageInput.value = "";
+    return;
+  }
+  const reader = new FileReader();
+  reader.addEventListener("load", () => {
+    pendingInspirationImage = String(reader.result || "");
+    document.querySelector(".inspiration-hint").textContent = "Изображение выбрано. Добавь подпись и нажми «Сохранить».";
+  });
+  reader.addEventListener("error", () => {
+    window.alert("Не получилось прочитать этот файл.");
+    pendingInspirationImage = "";
+  });
+  reader.readAsDataURL(file);
+});
+
+document.querySelector("#inspiration-item-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (!pendingInspirationImage) {
+    window.alert("Сначала выбери изображение.");
+    return;
+  }
+  const board = activeInspiration();
+  if (!board) return;
+  board.items.unshift({
+    id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
+    image: pendingInspirationImage,
+    caption: inspirationCaptionInput.value.trim()
+  });
+  if (saveInspirationData()) {
+    pendingInspirationImage = "";
+    inspirationImageInput.value = "";
+    inspirationCaptionInput.value = "";
+    document.querySelector(".inspiration-hint").textContent = "Добавляй собственные изображения с устройства. Они останутся в этой коллекции на текущем устройстве.";
+    renderInspiration();
+  } else {
+    board.items.shift();
+  }
+});
+
+document.querySelector("#inspiration-home").addEventListener("click", () => inspirationDialog.close());
+document.querySelector("#inspiration-close").addEventListener("click", () => inspirationDialog.close());
+inspirationDialog.addEventListener("click", (event) => {
+  if (event.target === inspirationDialog) inspirationDialog.close();
 });
