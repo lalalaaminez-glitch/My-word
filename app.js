@@ -1863,3 +1863,62 @@ islandGiftClaim.addEventListener("click", () => {
   }
 });
 refreshIslandGiftButton();
+
+
+// Keepsake album: show only birthday gifts the user has actually saved.
+const islandAlbumDialog = document.querySelector("#island-album-dialog");
+const islandAlbumOpen = document.querySelector("#island-album-open");
+const islandAlbumClose = document.querySelector("#island-album-close");
+const islandAlbumGrid = document.querySelector("#island-album-grid");
+const islandAlbumCount = document.querySelector("#island-album-count");
+const islandAlbumEmpty = document.querySelector("#island-album-empty");
+
+function renderIslandAlbum() {
+  islandAlbumGrid.replaceChildren();
+  const collected = readIslandGifts()
+    .map(key => {
+      const match = /^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(key);
+      if (!match) return null;
+      const year = Number(match[1]);
+      const month = Number(match[2]) - 1;
+      const day = Number(match[3]);
+      const event = islandCalendarEvents.find(item => item.type === "birthday" && item.month === month && item.day === day && item.giftFrom);
+      return event ? { ...event, year, key } : null;
+    })
+    .filter(Boolean)
+    .sort((a,b) => b.year-a.year || a.month-b.month || a.day-b.day);
+
+  islandAlbumCount.textContent = collected.length
+    ? "Сокровищ в альбоме: " + collected.length
+    : "Пока ни одного сокровища";
+  islandAlbumEmpty.hidden = collected.length > 0;
+
+  collected.forEach(item => {
+    const card = document.createElement("article");
+    card.className = "island-album-card";
+    const ribbon = document.createElement("div");
+    ribbon.className = "island-album-card-ribbon";
+    ribbon.textContent = "🎀";
+    const from = document.createElement("p");
+    from.className = "island-album-card-from";
+    from.textContent = "Подарок от " + item.giftFrom + " · " + item.year;
+    const title = document.createElement("h3");
+    title.textContent = item.giftTitle;
+    const reward = document.createElement("p");
+    reward.className = "island-album-card-reward";
+    reward.textContent = item.giftReward;
+    const message = document.createElement("p");
+    message.className = "island-album-card-message";
+    message.textContent = item.giftMessage;
+    card.append(ribbon,from,title,reward,message);
+    islandAlbumGrid.append(card);
+  });
+}
+islandAlbumOpen.addEventListener("click", () => {
+  renderIslandAlbum();
+  islandAlbumDialog.showModal();
+});
+islandAlbumClose.addEventListener("click", () => islandAlbumDialog.close());
+islandAlbumDialog.addEventListener("click", event => {
+  if (event.target === islandAlbumDialog) islandAlbumDialog.close();
+});
