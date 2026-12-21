@@ -958,3 +958,44 @@ footer {padding:28px 0 22px;text-align:center;color:#ad958a;font-size:9px;letter
   .island-calendar-date {border-radius:7px;font-size:10px}
   .island-calendar-date-dots {bottom:3px}
 }
+
+
+/* Birthday and festival decorations appear only on the matching island date. */
+.island-celebration {
+  position:absolute;z-index:5;left:50%;top:16%;
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  width:max-content;max-width:min(310px,72%);
+  padding:10px 16px 9px;transform:translateX(-50%);
+  border:1px solid #e6c9c4;border-radius:12px 12px 12px 3px;
+  background:linear-gradient(145deg,#fffaf4f2,#f8e9e7f2);
+  box-shadow:0 6px 18px #73584918;text-align:center;
+}
+.island-celebration[hidden],.island-party-decor[hidden] {display:none}
+.island-celebration-sparkles {color:#c58d91;font-size:12px;letter-spacing:7px}
+.island-celebration strong {color:#805e5c;font:600 14px "Playfair Display",serif}
+.island-celebration>span:last-child {color:#a4887e;font:10px/1.5 "DM Sans",sans-serif}
+.island-party-decor {position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.island-party-decor span {position:absolute;display:grid;place-items:center;filter:drop-shadow(0 2px 2px #73584920)}
+.party-bow {left:24%;top:18%;color:#c98c9d;font-size:31px;transform:rotate(-13deg)}
+.party-flower {right:23%;top:32%;color:#d39ba0;font-size:26px}
+.party-star {left:47%;bottom:22%;color:#c8a46d;font-size:22px}
+.party-balloon {right:12%;bottom:34%;color:#c88e9a;font-size:30px}
+.world-map[data-celebration="birthday"] .tree-one,
+.world-map[data-celebration="birthday"] .tree-three {filter:drop-shadow(0 0 7px #f4cbd0)}
+.world-map[data-celebration="festival"] .pond {filter:drop-shadow(0 0 8px #f1d9a5)}
+.world-map[data-celebration="birthday"] .place,
+.world-map[data-celebration="festival"] .place {animation:island-party-bob 2.8s ease-in-out infinite}
+@keyframes island-party-bob {0%,100%{translate:0 0}50%{translate:0 -3px}}
+@media(max-width:700px) {
+  .island-celebration {top:17%;padding:8px 11px;max-width:76%}
+  .island-celebration strong {font-size:12px}
+  .island-celebration>span:last-child {font-size:9px}
+  .party-bow {left:16%;top:23%;font-size:24px}
+  .party-flower {right:15%;top:36%;font-size:21px}
+  .party-star {left:43%;bottom:23%;font-size:18px}
+  .party-balloon {right:7%;bottom:30%;font-size:24px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .world-map[data-celebration="birthday"] .place,
+  .world-map[data-celebration="festival"] .place {animation:none}
+}
