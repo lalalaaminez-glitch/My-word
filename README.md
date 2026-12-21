@@ -38,6 +38,13 @@ A personal cozy digital space with a soft romantic vintage / coquette / soft aca
 - Upload personal images with captions and remove saved items
 - Local browser storage on the current device
 
+### Discovery Journal
+- Curated starter articles across science, art, history, nature, language and psychology
+- Search by title, subject or category
+- Filter unread, read and favorite articles
+- Reading view with estimated reading time and completion status
+- Local browser storage for reading progress and favorites
+
 ## Run locally
 
 ```bash
@@ -55,7 +62,7 @@ npm run preview
 ## Next milestones
 
 1. Refine the map using the user's visual references.
-2. Define article and romance-library content workflows.
+2. Build the romance library and reading experience.
 3. Add account-backed storage and cross-device sync.
 
-The Romance Library is still a preview; their full features will be implemented in later stages.
+The Romance Library is still a preview; its full features will be implemented in a later stage.
