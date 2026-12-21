@@ -1,27 +1,36 @@
 # My Little World
 
-A small personal universe with a soft romantic vintage / coquette / soft academia visual direction.
+A personal cozy digital space with a soft romantic vintage / coquette / soft academia direction.
 
-## Current starter
+## Current foundation
 
-- Responsive home screen for iPad, iPhone and desktop
-- Illustrated CSS map with clickable room markers
-- Room preview dialog for Diary, Sudoku, Articles, Planner, Inspiration and Library
-- Lightweight vanilla HTML, CSS and JavaScript — no build step required
+- Responsive home screen for desktop, iPad and iPhone
+- Illustrated island-and-town map made with CSS shapes (no generated background art)
+- Six clickable spaces: Diary, Sudoku, Journal, Planner, Inspiration Room and Romance Library
+- A welcome mascot made from simple CSS shapes
+- Room preview dialogs and a date label
 
 ## Run locally
 
-Open `index.html` in a browser, or serve this folder with any static file server.
+```bash
+npm install
+npm run dev
+```
 
-## Project direction
+## Build
 
-The map and room previews are the first interface foundation. Individual room functionality, saved data, cross-device sync and content workflows are planned for later stages. No generated background imagery is used; the map is built from CSS shapes and typography.
+```bash
+npm run build
+npm run preview
+```
 
-## Next milestones
+## Planned milestones
 
-1. Replace the placeholder map styling with a map layout guided by the user's supplied visual references.
-2. Build the diary editor and local draft saving.
-3. Add a working Sudoku game with difficulty levels.
-4. Add planner, habit tracking and inspiration boards.
+1. Refine the map using the user's visual references.
+2. Build the diary editor with templates, free layout and saved entries.
+3. Add a playable Sudoku game with difficulty levels and notes.
+4. Build the planner, habits and inspiration boards.
 5. Define article and romance-library content workflows.
-6. Add account-backed storage and sync if cross-device access is required.
+6. Add account-backed storage and cross-device sync.
+
+The current room screens are previews, not finished features.
