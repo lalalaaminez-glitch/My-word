@@ -269,6 +269,56 @@
     <article id="journal-article-body" class="journal-article-body"></article>
     <div class="journal-article-actions"><button id="journal-article-save" type="button">♡ В избранное</button><button id="journal-article-mark" type="button">Отметить прочитанным ✓</button></div>
   </dialog>
+\n
+  <dialog id="library-dialog" class="library-dialog">
+    <div class="library-topbar">
+      <button class="back-link" id="library-home">← На карту</button>
+      <div class="library-heading"><span class="eyebrow">A LITTLE ROMANCE SHELF</span><h2>Романтическая библиотека</h2></div>
+      <button class="dialog-close" id="library-close" aria-label="Закрыть">×</button>
+    </div>
+    <div class="library-content">
+      <div class="library-welcome">
+        <div><span class="planner-kicker">ИСТОРИИ ДЛЯ ТИХИХ ВЕЧЕРОВ</span><h3>Выбери историю по настроению ♡</h3><p>Маленькие чувства, случайные встречи и счастливые финалы.</p></div>
+        <div class="library-progress"><strong id="library-reading-count">0</strong><small>В ПРОЦЕССЕ</small></div>
+      </div>
+      <div class="library-toolbar">
+        <input id="library-search" type="search" placeholder="Название, троп или настроение…" aria-label="Поиск историй">
+        <select id="library-filter" aria-label="Фильтр историй"><option value="all">Все истории</option><option value="reading">Читаю</option><option value="finished">Прочитано</option><option value="favorites">Избранное</option></select>
+      </div>
+      <div id="library-genres" class="library-genres"></div>
+      <div id="library-story-grid" class="library-story-grid"></div>
+      <p id="library-empty" class="library-empty" hidden>Пока нет историй по этому запросу. Попробуй другой фильтр ♡</p>
+      <p class="library-storage-note">Прогресс чтения, закладки и заметки сохраняются на этом устройстве.</p>
+    </div>
+  </dialog>
+  <dialog id="library-reader-dialog" class="library-reader-dialog">
+    <div class="library-reader-top">
+      <button type="button" id="library-reader-back" class="back-link">← К историям</button>
+      <span class="planner-kicker">YOUR READING NOOK</span>
+      <button class="dialog-close" id="library-reader-close" aria-label="Закрыть">×</button>
+    </div>
+    <div class="library-reader-content">
+      <div class="library-reader-meta" id="library-reader-meta"></div>
+      <h1 id="library-reader-title"></h1>
+      <p id="library-reader-subtitle" class="library-reader-subtitle"></p>
+      <div class="library-chapter-bar">
+        <button id="library-prev-chapter" type="button">← Назад</button>
+        <span id="library-chapter-count">Глава 1</span>
+        <button id="library-next-chapter" type="button">Дальше →</button>
+      </div>
+      <article id="library-chapter-text" class="library-chapter-text"></article>
+      <div class="library-reader-progress"><span id="library-progress-fill"></span></div>
+      <div class="library-reader-actions">
+        <button id="library-bookmark" type="button">♡ Закладка</button>
+        <button id="library-favorite" type="button">♡ В избранное</button>
+      </div>
+      <section class="library-notes">
+        <label for="library-note-input">Твои заметки к истории</label>
+        <textarea id="library-note-input" rows="3" placeholder="Любимая цитата, мысли или догадки…"></textarea>
+        <button id="library-save-note" type="button">Сохранить заметку</button>
+      </section>
+    </div>
+  </dialog>
 \n  <script src="app.js"></script>
 </body>
 </html>
