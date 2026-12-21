@@ -32,6 +32,12 @@ A personal cozy digital space with a soft romantic vintage / coquette / soft aca
 - Daily progress summary
 - Local browser storage on the current device
 
+### Inspiration Room
+- Starter boards for outfits, beauty, interiors and little things
+- Create and delete custom boards
+- Upload personal images with captions and remove saved items
+- Local browser storage on the current device
+
 ## Run locally
 
 ```bash
@@ -49,8 +55,7 @@ npm run preview
 ## Next milestones
 
 1. Refine the map using the user's visual references.
-2. Build inspiration boards with image collections.
-3. Define article and romance-library content workflows.
-4. Add account-backed storage and cross-device sync.
+2. Define article and romance-library content workflows.
+3. Add account-backed storage and cross-device sync.
 
 The Journal and Romance Library are still previews; their full features will be implemented in later stages.
