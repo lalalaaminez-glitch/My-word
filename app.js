@@ -33,6 +33,10 @@ document.querySelectorAll("[data-room]").forEach((button) => {
       openInspiration();
       return;
     }
+    if (button.dataset.room === "articles") {
+      openJournal();
+      return;
+    }
     roomTitle.textContent = room.title;
     roomIcon.textContent = room.icon;
     roomDescription.textContent = room.description;
@@ -943,3 +947,210 @@ document.querySelector("#inspiration-close").addEventListener("click", () => ins
 inspirationDialog.addEventListener("click", (event) => {
   if (event.target === inspirationDialog) inspirationDialog.close();
 });
+
+
+// Discovery journal: a small curated starter collection with search and reading status.
+const journalDialog = document.querySelector("#journal-dialog");
+const journalArticleDialog = document.querySelector("#journal-article-dialog");
+const journalGrid = document.querySelector("#journal-article-grid");
+const journalSearch = document.querySelector("#journal-search");
+const journalFilter = document.querySelector("#journal-filter");
+const journalCategories = document.querySelector("#journal-categories");
+const journalStorageKey = "my-little-world-journal-v1";
+const journalArticles = [
+  { id:"color", category:"Искусство", title:"Почему мы чувствуем цвет", subtitle:"Немного о том, как оттенки влияют на настроение и восприятие.", minutes:4, body:[
+    ["Цвет — это не только украшение","Мы встречаем цвета повсюду: в одежде, комнатах, книгах и природе. Один и тот же оттенок может казаться спокойным, торжественным или энергичным — многое зависит от освещения, соседних цветов и личного опыта."],
+    ["Контекст меняет впечатление","Мягкий розовый рядом с кремовым выглядит нежно, а рядом с насыщенным красным становится заметнее и драматичнее. Поэтому дизайнеры рассматривают не только отдельный цвет, но и сочетания."],
+    ["Попробуй маленький эксперимент","Выбери три оттенка, которые тебе нравятся, и собери из них небольшую палитру. Посмотри, как меняется ощущение, если сделать один цвет главным, а два других оставить акцентами."]
+  ]},
+  { id:"sleep", category:"Наука", title:"Как мозг отдыхает во сне", subtitle:"Что происходит с памятью, вниманием и впечатлениями за ночь.", minutes:5, body:[
+    ["Сон — активная работа","Во время сна мозг не выключается. Сон состоит из повторяющихся циклов, в которых чередуются разные состояния активности."],
+    ["Память и впечатления","Исследования связывают сон с обработкой информации и закреплением некоторых воспоминаний. Это одна из причин, почему отдых важен для обучения."],
+    ["Небольшой ритуал","Попробуй перед сном записать три мысли о прошедшем дне и убрать яркий экран хотя бы на несколько минут. Это не волшебная формула, а спокойный способ завершить день."]
+  ]},
+  { id:"architecture", category:"История", title:"Откуда взялись уютные библиотеки", subtitle:"Как менялись пространства для чтения — от древних собраний до читальных залов.", minutes:4, body:[
+    ["Книги собирали задолго до привычных библиотек","В разные эпохи тексты хранили при дворцах, храмах, школах и частных домах. Доступ к ним часто был ограничен, а сами собрания отражали знания и интересы своего времени."],
+    ["Читальный зал как особое место","Со временем библиотеки стали общественными пространствами. В них появились каталоги, правила хранения и специальные залы для работы с книгами."],
+    ["Почему нам нравится библиотечная атмосфера","Тишина, свет, полки и бумага создают ощущение сосредоточенности. Но уютная библиотека может быть и современной: главное — доступ к знаниям и место, где можно спокойно думать."]
+  ]},
+  { id:"plants", category:"Природа", title:"Как растения тянутся к свету", subtitle:"Маленькое знакомство с фототропизмом и жизнью на подоконнике.", minutes:3, body:[
+    ["Растения замечают направление света","Побеги многих растений растут в сторону источника света. Это явление называют фототропизмом."],
+    ["Как это происходит","Распределение растительных гормонов, в том числе ауксинов, влияет на удлинение клеток. Из-за неодинакового роста разных сторон побег изгибается."],
+    ["Наблюдение дома","Поставь растение в место с боковым освещением и несколько дней наблюдай за направлением роста. Не забывай поворачивать горшок, если хочешь более равномерную форму."]
+  ]},
+  { id:"language", category:"Язык", title:"Почему слова меняют значение", subtitle:"Как язык хранит историю и подстраивается под жизнь людей.", minutes:4, body:[
+    ["Язык постоянно движется","Слова могут получать новые значения, менять оттенки смысла или выходить из употребления. На это влияют технологии, культура и повседневное общение."],
+    ["Значение зависит от контекста","Одно слово иногда обозначает разные вещи в зависимости от ситуации. Контекст помогает понять, какой смысл имел в виду говорящий."],
+    ["Собери свою коллекцию","Записывай необычные слова, которые встречаются в книгах или разговорах. Через время получится маленький личный словарь."]
+  ]},
+  { id:"memory", category:"Психология", title:"Почему воспоминания не похожи на видео", subtitle:"Память не просто хранит прошлое — она каждый раз его восстанавливает.", minutes:5, body:[
+    ["Воспоминание — это реконструкция","Когда мы вспоминаем событие, мозг собирает его из разных элементов. Поэтому детали могут меняться со временем."],
+    ["На память влияет настоящее","Настроение, новые знания и последующие разговоры могут влиять на то, как мы рассказываем о прошлом. Это обычная особенность человеческой памяти."],
+    ["Как бережно сохранять моменты","Фотографии, дневник и короткие заметки помогают оставить подсказки для будущих воспоминаний. Они не заменяют память, но могут вернуть детали."]
+  ]}
+];
+const journalCategoryNames = ["Все","Наука","Искусство","История","Природа","Язык","Психология"];
+let journalActiveCategory = "Все";
+let journalOpenedArticle = null;
+let journalState = loadJournalState();
+
+function loadJournalState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(journalStorageKey) || "{}");
+    return { read: Array.isArray(saved.read) ? saved.read : [], saved: Array.isArray(saved.saved) ? saved.saved : [] };
+  } catch {
+    return { read: [], saved: [] };
+  }
+}
+
+function saveJournalState() {
+  try {
+    localStorage.setItem(journalStorageKey, JSON.stringify(journalState));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function openJournal() {
+  renderJournal();
+  journalDialog.showModal();
+}
+
+function renderJournal() {
+  journalCategories.replaceChildren();
+  journalCategoryNames.forEach((category) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "journal-category" + (journalActiveCategory === category ? " active" : "");
+    button.textContent = category;
+    button.addEventListener("click", () => {
+      journalActiveCategory = category;
+      renderJournal();
+    });
+    journalCategories.append(button);
+  });
+  const query = journalSearch.value.trim().toLocaleLowerCase();
+  const filter = journalFilter.value;
+  const filtered = journalArticles.filter((article) => {
+    const matchesCategory = journalActiveCategory === "Все" || article.category === journalActiveCategory;
+    const matchesQuery = (article.title + " " + article.subtitle + " " + article.category).toLocaleLowerCase().includes(query);
+    const matchesFilter = filter === "all" || (filter === "read" && journalState.read.includes(article.id)) || (filter === "unread" && !journalState.read.includes(article.id)) || (filter === "saved" && journalState.saved.includes(article.id));
+    return matchesCategory && matchesQuery && matchesFilter;
+  });
+  const featured = document.querySelector("#journal-featured");
+  featured.replaceChildren();
+  const featuredArticle = journalArticles[0];
+  if (journalActiveCategory === "Все" && filter === "all" && !query) {
+    const feature = document.createElement("button");
+    feature.type = "button";
+    feature.className = "journal-feature-card";
+    const label = document.createElement("span");
+    label.className = "planner-kicker";
+    label.textContent = "ИСТОРИЯ ДНЯ · " + featuredArticle.category.toUpperCase();
+    const title = document.createElement("strong");
+    title.textContent = featuredArticle.title;
+    const description = document.createElement("span");
+    description.textContent = featuredArticle.subtitle;
+    const link = document.createElement("span");
+    link.textContent = "Читать статью →";
+    feature.append(label,title,description,link);
+    feature.addEventListener("click",()=>openJournalArticle(featuredArticle.id));
+    featured.append(feature);
+  }
+  journalGrid.replaceChildren();
+  filtered.forEach((article) => {
+    const card = document.createElement("article");
+    card.className = "journal-card";
+    const top = document.createElement("div");
+    top.className = "journal-card-top";
+    const category = document.createElement("span");
+    category.textContent = article.category;
+    const favorite = document.createElement("button");
+    favorite.type = "button";
+    favorite.textContent = journalState.saved.includes(article.id) ? "♥" : "♡";
+    favorite.setAttribute("aria-label", journalState.saved.includes(article.id) ? "Убрать из избранного" : "Добавить в избранное");
+    favorite.addEventListener("click", () => {
+      journalState.saved = journalState.saved.includes(article.id) ? journalState.saved.filter(id=>id!==article.id) : [...journalState.saved,article.id];
+      saveJournalState();
+      renderJournal();
+    });
+    top.append(category,favorite);
+    const title = document.createElement("h3");
+    title.textContent = article.title;
+    const subtitle = document.createElement("p");
+    subtitle.textContent = article.subtitle;
+    const bottom = document.createElement("div");
+    bottom.className = "journal-card-bottom";
+    const minutes = document.createElement("span");
+    minutes.textContent = article.minutes + " мин чтения";
+    const status = document.createElement("span");
+    status.textContent = journalState.read.includes(article.id) ? "Прочитано ✓" : "Открыть →";
+    bottom.append(minutes,status);
+    card.append(top,title,subtitle,bottom);
+    card.addEventListener("click",(event) => {
+      if (event.target.closest("button")) return;
+      openJournalArticle(article.id);
+    });
+    journalGrid.append(card);
+  });
+  document.querySelector("#journal-results-count").textContent = filtered.length + " материалов";
+  journalEmptyState(filtered.length);
+  document.querySelector("#journal-read-count").textContent = journalState.read.length;
+}
+
+function journalEmptyState(count) {
+  document.querySelector("#journal-empty").hidden = count > 0;
+}
+
+function openJournalArticle(id) {
+  const article = journalArticles.find((item)=>item.id===id);
+  if (!article) return;
+  journalOpenedArticle = id;
+  const body = document.querySelector("#journal-article-body");
+  body.replaceChildren();
+  const category = document.createElement("span");
+  category.className = "planner-kicker";
+  category.textContent = article.category.toUpperCase() + " · " + article.minutes + " МИН ЧТЕНИЯ";
+  const title = document.createElement("h1");
+  title.textContent = article.title;
+  const subtitle = document.createElement("p");
+  subtitle.className = "journal-article-subtitle";
+  subtitle.textContent = article.subtitle;
+  body.append(category,title,subtitle);
+  article.body.forEach(([heading,paragraph]) => {
+    const section = document.createElement("section");
+    const h3 = document.createElement("h3");
+    h3.textContent = heading;
+    const p = document.createElement("p");
+    p.textContent = paragraph;
+    section.append(h3,p);
+    body.append(section);
+  });
+  document.querySelector("#journal-article-save").textContent = journalState.saved.includes(id) ? "♥ В избранном" : "♡ В избранное";
+  document.querySelector("#journal-article-mark").textContent = journalState.read.includes(id) ? "Уже прочитано ✓" : "Отметить прочитанным ✓";
+  journalArticleDialog.showModal();
+}
+
+journalSearch.addEventListener("input",renderJournal);
+journalFilter.addEventListener("change",renderJournal);
+document.querySelector("#journal-article-save").addEventListener("click",()=>{
+  if (!journalOpenedArticle) return;
+  const id=journalOpenedArticle;
+  journalState.saved=journalState.saved.includes(id)?journalState.saved.filter(item=>item!==id):[...journalState.saved,id];
+  saveJournalState();
+  document.querySelector("#journal-article-save").textContent=journalState.saved.includes(id)?"♥ В избранном":"♡ В избранное";
+  renderJournal();
+});
+document.querySelector("#journal-article-mark").addEventListener("click",()=>{
+  if (!journalOpenedArticle) return;
+  if (!journalState.read.includes(journalOpenedArticle)) journalState.read.push(journalOpenedArticle);
+  saveJournalState();
+  document.querySelector("#journal-article-mark").textContent="Уже прочитано ✓";
+  renderJournal();
+});
+document.querySelector("#journal-home").addEventListener("click",()=>journalDialog.close());
+document.querySelector("#journal-close").addEventListener("click",()=>journalDialog.close());
+document.querySelector("#journal-article-close").addEventListener("click",()=>journalArticleDialog.close());
+journalDialog.addEventListener("click",(event)=>{if(event.target===journalDialog)journalDialog.close();});
+journalArticleDialog.addEventListener("click",(event)=>{if(event.target===journalArticleDialog)journalArticleDialog.close();});
