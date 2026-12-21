@@ -1577,3 +1577,86 @@ mailboxDialog.addEventListener("click", event => {
   if (event.target === mailboxDialog) mailboxDialog.close();
 });
 renderMailbox();
+
+
+// A quiet bench for private notes and little promises to yourself.
+const benchStorageKey = "my-little-world-bench-v1";
+const benchDialog = document.querySelector("#bench-dialog");
+const benchForm = document.querySelector("#bench-form");
+const benchInput = document.querySelector("#bench-note-input");
+const benchList = document.querySelector("#bench-note-list");
+const benchEmpty = document.querySelector("#bench-empty");
+const benchCount = document.querySelector("#bench-note-total");
+const benchCharCount = document.querySelector("#bench-char-count");
+let benchNotes = [];
+try {
+  const savedBenchNotes = JSON.parse(localStorage.getItem(benchStorageKey) || "[]");
+  benchNotes = Array.isArray(savedBenchNotes) ? savedBenchNotes.filter(note => note && typeof note.text === "string" && typeof note.id === "string") : [];
+} catch { benchNotes = []; }
+
+function saveBenchNotes() {
+  try {
+    localStorage.setItem(benchStorageKey, JSON.stringify(benchNotes));
+    return true;
+  } catch {
+    window.alert("Не получилось сохранить записку. Возможно, в браузере закончилось место.");
+    return false;
+  }
+}
+function formatBenchDate(value) {
+  return new Intl.DateTimeFormat("ru-RU", { day:"numeric", month:"long", year:"numeric" }).format(new Date(value));
+}
+function renderBenchNotes() {
+  benchList.replaceChildren();
+  benchNotes.slice().sort((a,b) => b.createdAt - a.createdAt).forEach(note => {
+    const card = document.createElement("article");
+    card.className = "bench-note-card";
+    const text = document.createElement("p");
+    text.textContent = note.text;
+    const footer = document.createElement("div");
+    footer.className = "bench-note-footer";
+    const date = document.createElement("time");
+    date.dateTime = new Date(note.createdAt).toISOString();
+    date.textContent = formatBenchDate(note.createdAt);
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.textContent = "Убрать";
+    remove.setAttribute("aria-label", "Удалить записку");
+    remove.addEventListener("click", () => {
+      if (!window.confirm("Убрать эту записку со скамейки?")) return;
+      benchNotes = benchNotes.filter(item => item.id !== note.id);
+      if (saveBenchNotes()) renderBenchNotes();
+    });
+    footer.append(date, remove);
+    card.append(text, footer);
+    benchList.append(card);
+  });
+  benchEmpty.hidden = benchNotes.length > 0;
+  benchCount.textContent = String(benchNotes.length);
+}
+benchInput.addEventListener("input", () => {
+  benchCharCount.textContent = benchInput.value.length + " / 280";
+});
+benchForm.addEventListener("submit", event => {
+  event.preventDefault();
+  const text = benchInput.value.trim();
+  if (!text) return;
+  const now = Date.now();
+  benchNotes.push({ id: crypto.randomUUID ? crypto.randomUUID() : String(now), text, createdAt: now });
+  if (!saveBenchNotes()) {
+    benchNotes.pop();
+    return;
+  }
+  benchInput.value = "";
+  benchCharCount.textContent = "0 / 280";
+  renderBenchNotes();
+});
+document.querySelector("#island-bench").addEventListener("click", () => {
+  renderBenchNotes();
+  benchDialog.showModal();
+});
+document.querySelector("#bench-close").addEventListener("click", () => benchDialog.close());
+benchDialog.addEventListener("click", event => {
+  if (event.target === benchDialog) benchDialog.close();
+});
+renderBenchNotes();
