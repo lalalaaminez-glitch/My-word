@@ -66,6 +66,7 @@
           <button class="place place-planner" data-room="planner"><span class="place-icon">🗓</span><strong>Планер</strong><small>дни и привычки</small></button>
           <button class="place place-inspo" data-room="inspiration"><span class="place-icon">🎀</span><strong>Вдохновение</strong><small>доска идей</small></button>
           <button class="place place-library" data-room="library"><span class="place-icon">♡</span><strong>Библиотека</strong><small>истории и романы</small></button>
+          <button type="button" class="map-object bench-object" id="island-bench" aria-label="Открыть скамейку для записок"><span class="bench-icon">⌁</span><strong>Скамейка</strong></button>
           <button type="button" class="map-object mailbox-object" id="island-mailbox" aria-label="Открыть почтовый ящик"><span class="mailbox-icon">✉</span><strong>Почта</strong><i class="mailbox-unread" id="mailbox-unread" aria-label="Есть новые письма"></i></button>
           <div class="map-stamp stamp-one">made with love</div><div class="map-stamp stamp-two">✧ 2026 ✧</div>
         </div>
@@ -338,6 +339,24 @@
         </article>
       </div>
       <p class="mailbox-footnote">Письма остаются в твоём ящике, даже если ты закроешь карту.</p>
+    </div>
+  </dialog>
+  <dialog id="bench-dialog" class="bench-dialog">
+    <div class="bench-topbar">
+      <div><span class="eyebrow">A QUIET CORNER JUST FOR YOU</span><h2>Скамейка у пруда</h2></div>
+      <button type="button" class="dialog-close" id="bench-close" aria-label="Закрыть скамейку">×</button>
+    </div>
+    <div class="bench-content">
+      <p class="bench-intro">Присядь на минутку. Здесь можно оставить мысль, маленькое обещание себе или записку в будущее ♡</p>
+      <form id="bench-form" class="bench-form">
+        <label for="bench-note-input">Твоя записка</label>
+        <textarea id="bench-note-input" maxlength="280" rows="4" placeholder="Например: не забыть, как красиво сегодня светило солнце…" required></textarea>
+        <div class="bench-form-footer"><span id="bench-char-count">0 / 280</span><button type="submit">Оставить записку ♡</button></div>
+      </form>
+      <div class="bench-notes-heading"><div><span class="planner-kicker">LITTLE THOUGHTS</span><h3>Записки на скамейке</h3></div><span id="bench-note-total">0</span></div>
+      <div id="bench-note-list" class="bench-note-list"></div>
+      <p id="bench-empty" class="bench-empty">Пока здесь тихо. Оставь первую записку — пусть она станет частью острова ✿</p>
+      <p class="bench-footnote">Записки сохраняются в браузере на этом устройстве. Их видишь только ты.</p>
     </div>
   </dialog>
   <script src="app.js"></script>
