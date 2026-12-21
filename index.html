@@ -44,7 +44,7 @@
       <section class="world-section" aria-labelledby="map-title">
         <div class="section-heading">
           <div><p class="eyebrow">EXPLORE YOUR UNIVERSE</p><h2 id="map-title">Твой маленький мир</h2></div>
-          <div class="map-heading-actions"><span class="map-hint">Нажми на место, чтобы зайти <span>↘</span></span><button type="button" class="island-calendar-open" id="island-calendar-open">✿ Календарь острова</button></div>
+          <div class="map-heading-actions"><span class="map-hint">Нажми на место, чтобы зайти <span>↘</span></span><button type="button" class="island-calendar-open" id="island-calendar-open">✿ Календарь острова</button><button type="button" class="island-album-open" id="island-album-open">♡ Альбом сокровищ</button></div>
         </div>
 
         <div class="world-map">
@@ -407,6 +407,19 @@
     </div>
   </dialog>
 
+  <dialog id="island-album-dialog" class="island-album-dialog">
+    <div class="island-album-topbar">
+      <div><span class="eyebrow">YOUR LITTLE KEEPSAKES</span><h2>Альбом сокровищ</h2></div>
+      <button type="button" class="dialog-close" id="island-album-close" aria-label="Закрыть альбом">×</button>
+    </div>
+    <div class="island-album-content">
+      <p class="island-album-intro">Здесь хранятся маленькие подарки и добрые слова, которые ты собрала на острове. Каждая вещица — отдельное воспоминание ♡</p>
+      <div class="island-album-count" id="island-album-count">Пока ни одного сокровища</div>
+      <div class="island-album-grid" id="island-album-grid"></div>
+      <p class="island-album-empty" id="island-album-empty">Твой альбом пока пуст. Заглядывай на остров в дни рождения друзей — они приготовили для тебя сюрпризы ✿</p>
+      <p class="island-album-footnote">Коллекция сохраняется в этом браузере на этом устройстве.</p>
+    </div>
+  </dialog>
   <script src="app.js"></script>
 </body>
 </html>
