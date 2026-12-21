@@ -1337,7 +1337,8 @@ function renderRomanceChapter() {
   document.querySelector("#library-bookmark").textContent=romanceState.bookmarks[story.id]===activeRomanceChapter?"♥ Закладка сохранена":"♡ Сохранить закладку";
   document.querySelector("#library-favorite").textContent=romanceState.favorites.includes(story.id)?"♥ В избранном":"♡ В избранное";
   document.querySelector("#library-note-input").value=romanceState.notes[story.id]||"";
-  romanceState.progress[story.id]={chapter:activeRomanceChapter,finished:false};
+  const wasFinished=romanceIsFinished(story);
+  romanceState.progress[story.id]={chapter:activeRomanceChapter,finished:wasFinished&&activeRomanceChapter===story.chapters.length-1};
   saveRomanceState();
 }
 document.querySelector("#library-prev-chapter").addEventListener("click",()=>{
