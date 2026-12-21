@@ -1033,3 +1033,44 @@ footer {padding:28px 0 22px;text-align:center;color:#ad958a;font-size:9px;letter
   .island-gift-content {padding:20px 17px 18px}
   .island-gift-content h3 {font-size:21px}
 }
+
+
+/* The island's scrapbook for collected birthday keepsakes. */
+.island-album-open {
+  border:1px solid #e4d1c5;border-radius:20px;padding:8px 13px;
+  background:#fffaf4;color:#98766e;font:500 10px "DM Sans",sans-serif;
+  cursor:pointer;box-shadow:0 3px 10px #7358490a;transition:transform .2s,background .2s;
+}
+.island-album-open:hover {transform:translateY(-2px);background:#f8eeeb}
+.island-album-dialog {
+  width:min(760px,calc(100% - 28px));max-width:none;max-height:min(820px,calc(100% - 28px));
+  padding:0;border:1px solid #e7d8ce;border-radius:16px;background:#fbf7f2;color:var(--ink);
+  box-shadow:0 25px 90px #49372d38;overflow:auto;
+}
+.island-album-dialog::backdrop {background:#4a393266;backdrop-filter:blur(5px)}
+.island-album-topbar {position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid var(--line);background:#fffaf5}
+.island-album-topbar .eyebrow {margin:0 0 4px;font-size:8px}
+.island-album-topbar h2 {margin:0;color:#765c51;font:600 25px "Playfair Display",serif}
+.island-album-topbar .dialog-close {position:static}
+.island-album-content {padding:19px 24px 23px}
+.island-album-intro {max-width:570px;margin:0 auto 15px;text-align:center;color:#a18a7e;font:italic 13px/1.75 "Playfair Display",serif}
+.island-album-count {margin:0 0 13px;text-align:center;color:#b17d83;font:italic 12px "Playfair Display",serif}
+.island-album-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.island-album-card {min-width:0;padding:17px;border:1px solid #eadbd2;border-radius:4px 13px 4px 13px;background:linear-gradient(145deg,#fffdf8,#f8eee9);box-shadow:0 4px 13px #7358490a}
+.island-album-card:nth-child(3n+2) {background:linear-gradient(145deg,#fff9f7,#f6e8e9)}
+.island-album-card-ribbon {display:grid;place-items:center;width:37px;height:37px;margin-bottom:10px;border:1px dashed #dcbab5;border-radius:50%;background:#fffaf5;font-size:18px}
+.island-album-card-from {margin:0 0 5px;color:#b17d83;font:italic 10px "Playfair Display",serif}
+.island-album-card h3 {margin:0 0 9px;color:#76584f;font:600 17px "Playfair Display",serif}
+.island-album-card-reward {margin:0 0 9px;padding:9px;border:1px solid #eddfd7;border-radius:7px;background:#fffaf6;color:#a4777b;font:italic 11px/1.6 "Playfair Display",serif}
+.island-album-card-message {margin:0;color:#907b70;font:11px/1.75 "Playfair Display",serif;white-space:pre-line}
+.island-album-empty {max-width:440px;margin:25px auto;padding:24px 18px;border:1px dashed #dfc9c0;border-radius:10px;background:#fffaf6;color:#a58d82;text-align:center;font:italic 12px/1.8 "Playfair Display",serif}
+.island-album-empty[hidden] {display:none}
+.island-album-footnote {margin:15px 0 0;text-align:center;color:#b09a8e;font-size:9px}
+@media(max-width:600px) {
+  .map-heading-actions {align-items:flex-end;gap:7px}
+  .island-album-open {padding:7px 10px;font-size:9px}
+  .island-album-dialog {width:calc(100% - 12px);max-height:calc(100% - 12px);border-radius:12px}
+  .island-album-topbar {padding:14px 16px}.island-album-topbar h2 {font-size:22px}
+  .island-album-content {padding:14px 12px 18px}
+  .island-album-grid {grid-template-columns:1fr}
+}
