@@ -1660,3 +1660,119 @@ benchDialog.addEventListener("click", event => {
   if (event.target === benchDialog) benchDialog.close();
 });
 renderBenchNotes();
+
+
+// Island calendar: fictional birthdays and seasonal celebrations for the six companions.
+const islandCalendarDialog = document.querySelector("#island-calendar-dialog");
+const islandCalendarEvents = [
+  { month:0, day:12, type:"birthday", title:"День рождения Пуговки", detail:"Пуговка любит бумажные гирлянды, клубничный чай и новые чистые блокноты. Оставь ей маленькое сердечко ♡" },
+  { month:1, day:8, type:"festival", title:"Фестиваль бумажных фонариков", detail:"Вечером жители зажигают мягкие огоньки и развешивают записки с добрыми пожеланиями." },
+  { month:2, day:21, type:"birthday", title:"День рождения Бусинки", detail:"Сегодня остров украшают бантиками и цветами. Бусинка приглашает всех устроить маленький праздник красоты 🎀" },
+  { month:3, day:14, type:"birthday", title:"День рождения Читти", detail:"День любопытства! Читти предлагает выбрать новую тему, узнать один необычный факт и поделиться им с друзьями." },
+  { month:4, day:1, type:"festival", title:"Первый пикник весны", detail:"На поляне расстилают клетчатые пледы, собирают цветы и встречают тёплые дни." },
+  { month:5, day:18, type:"birthday", title:"День рождения Пикселя", detail:"Пиксель устраивает дружеский турнир головоломок. Главное правило — играть в своё удовольствие." },
+  { month:6, day:7, type:"festival", title:"Ночь светлячков", detail:"После заката на острове появляются светлячки. Можно загадать желание и посмотреть на звёзды." },
+  { month:7, day:22, type:"birthday", title:"День рождения Крошки", detail:"Крошка любит списки и маленькие планы. Сегодня каждый пишет одно доброе обещание самому себе." },
+  { month:8, day:16, type:"festival", title:"Ярмарка осенних находок", detail:"Жители обмениваются книгами, открытками, засушенными листьями и уютными идеями." },
+  { month:9, day:5, type:"birthday", title:"День рождения Ромашки", detail:"Ромашка зовёт всех на чай с историями. Каждый приносит любимую цитату или счастливый финал." },
+  { month:10, day:19, type:"festival", title:"Вечер тёплых писем", detail:"Самое время написать кому-нибудь несколько добрых строк — даже если отправлять письмо не обязательно." },
+  { month:11, day:24, type:"festival", title:"Зимний вечер желаний", detail:"На площади зажигаются огоньки, а жители записывают мечты на следующий год." }
+];
+const islandCalendarMonth = document.querySelector("#island-calendar-month");
+const islandCalendarGrid = document.querySelector("#island-calendar-grid");
+const islandCalendarSelectedDate = document.querySelector("#island-calendar-selected-date");
+const islandCalendarEventList = document.querySelector("#island-calendar-events");
+let islandCalendarView = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+let islandCalendarSelected = new Date();
+
+function sameCalendarDate(a,b) {
+  return a.getFullYear()===b.getFullYear() && a.getMonth()===b.getMonth() && a.getDate()===b.getDate();
+}
+function eventsForCalendarDate(date) {
+  return islandCalendarEvents.filter(item=>item.month===date.getMonth() && item.day===date.getDate());
+}
+function formatCalendarDate(date, options={day:"numeric",month:"long",year:"numeric"}) {
+  return new Intl.DateTimeFormat("ru-RU",options).format(date);
+}
+function renderIslandCalendarDay() {
+  islandCalendarSelectedDate.textContent = formatCalendarDate(islandCalendarSelected,{weekday:"long",day:"numeric",month:"long"});
+  islandCalendarEventList.replaceChildren();
+  const events=eventsForCalendarDate(islandCalendarSelected);
+  if(!events.length) {
+    const quiet=document.createElement("p");
+    quiet.className="island-calendar-quiet";
+    quiet.textContent="В этот день пока нет особого события. Пусть он станет приятным просто так ♡";
+    islandCalendarEventList.append(quiet);
+    return;
+  }
+  events.forEach(event=>{
+    const card=document.createElement("article");
+    card.className="island-calendar-event "+event.type;
+    const icon=document.createElement("span");
+    icon.className="island-calendar-event-icon";
+    icon.textContent=event.type==="birthday"?"🎂":"✧";
+    const copy=document.createElement("div");
+    const title=document.createElement("h4");
+    title.textContent=event.title;
+    const detail=document.createElement("p");
+    detail.textContent=event.detail;
+    copy.append(title,detail);
+    card.append(icon,copy);
+    islandCalendarEventList.append(card);
+  });
+}
+function renderIslandCalendar() {
+  islandCalendarMonth.textContent = formatCalendarDate(islandCalendarView,{month:"long",year:"numeric"});
+  islandCalendarGrid.replaceChildren();
+  const year=islandCalendarView.getFullYear();
+  const month=islandCalendarView.getMonth();
+  const firstDay=new Date(year,month,1);
+  const offset=(firstDay.getDay()+6)%7;
+  const daysInMonth=new Date(year,month+1,0).getDate();
+  const previousMonthDays=new Date(year,month,0).getDate();
+  const totalCells=Math.ceil((offset+daysInMonth)/7)*7;
+  for(let index=0;index<totalCells;index++) {
+    const dayNumber=index-offset+1;
+    const date=dayNumber<1
+      ? new Date(year,month-1,previousMonthDays+dayNumber)
+      : dayNumber>daysInMonth
+        ? new Date(year,month+1,dayNumber-daysInMonth)
+        : new Date(year,month,dayNumber);
+    const inMonth=date.getMonth()===month;
+    const events=eventsForCalendarDate(date);
+    const button=document.createElement("button");
+    button.type="button";
+    button.className="island-calendar-date"+(!inMonth?" outside":"")+(sameCalendarDate(date,new Date())?" today":"")+(sameCalendarDate(date,islandCalendarSelected)?" selected":"")+(events.length?" has-event":"");
+    button.textContent=String(date.getDate());
+    button.setAttribute("aria-label",formatCalendarDate(date,{day:"numeric",month:"long"})+(events.length?", есть событие":""));
+    if(events.length) {
+      const dots=document.createElement("span");
+      dots.className="island-calendar-date-dots";
+      dots.setAttribute("aria-hidden","true");
+      events.forEach(event=>{const dot=document.createElement("i");dot.className=event.type;dots.append(dot);});
+      button.append(dots);
+    }
+    button.addEventListener("click",()=>{
+      islandCalendarSelected=new Date(date.getFullYear(),date.getMonth(),date.getDate());
+      if(!inMonth) islandCalendarView=new Date(date.getFullYear(),date.getMonth(),1);
+      renderIslandCalendar();
+    });
+    islandCalendarGrid.append(button);
+  }
+  renderIslandCalendarDay();
+}
+document.querySelector("#island-calendar-open").addEventListener("click",()=>{
+  islandCalendarView=new Date(islandCalendarSelected.getFullYear(),islandCalendarSelected.getMonth(),1);
+  renderIslandCalendar();
+  islandCalendarDialog.showModal();
+});
+document.querySelector("#island-calendar-close").addEventListener("click",()=>islandCalendarDialog.close());
+document.querySelector("#island-calendar-prev").addEventListener("click",()=>{
+  islandCalendarView=new Date(islandCalendarView.getFullYear(),islandCalendarView.getMonth()-1,1);
+  renderIslandCalendar();
+});
+document.querySelector("#island-calendar-next").addEventListener("click",()=>{
+  islandCalendarView=new Date(islandCalendarView.getFullYear(),islandCalendarView.getMonth()+1,1);
+  renderIslandCalendar();
+});
+islandCalendarDialog.addEventListener("click",event=>{if(event.target===islandCalendarDialog)islandCalendarDialog.close();});
