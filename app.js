@@ -326,14 +326,56 @@ function makeSudokuSolution() {
   return rows.map((row) => cols.map((col) => digits[pattern(row, col)]));
 }
 
+function countSudokuSolutions(board, limit = 2) {
+  let bestRow = -1;
+  let bestCol = -1;
+  let bestOptions = null;
+  for (let row = 0; row < 9; row++) {
+    for (let col = 0; col < 9; col++) {
+      if (board[row][col] !== 0) continue;
+      const used = new Set();
+      for (let i = 0; i < 9; i++) {
+        used.add(board[row][i]);
+        used.add(board[i][col]);
+        used.add(board[Math.floor(row / 3) * 3 + Math.floor(i / 3)][Math.floor(col / 3) * 3 + i % 3]);
+      }
+      const options = [1,2,3,4,5,6,7,8,9].filter((value) => !used.has(value));
+      if (!bestOptions || options.length < bestOptions.length) {
+        bestRow = row;
+        bestCol = col;
+        bestOptions = options;
+      }
+      if (options.length === 0) return 0;
+      if (options.length === 1) break;
+    }
+    if (bestOptions && bestOptions.length === 1) break;
+  }
+  if (!bestOptions) return 1;
+  let count = 0;
+  for (const value of bestOptions) {
+    board[bestRow][bestCol] = value;
+    count += countSudokuSolutions(board, limit - count);
+    board[bestRow][bestCol] = 0;
+    if (count >= limit) return count;
+  }
+  return count;
+}
+
 function startSudoku() {
-  const removals = { easy: 34, medium: 43, hard: 49 };
+  const targetHoles = { easy: 34, medium: 43, hard: 49 };
   sudokuSolution = makeSudokuSolution();
   sudokuPuzzle = sudokuSolution.map((row) => [...row]);
   const cells = shuffle(Array.from({ length: 81 }, (_, index) => index));
-  cells.slice(0, removals[sudokuDifficulty.value]).forEach((index) => {
-    sudokuPuzzle[Math.floor(index / 9)][index % 9] = 0;
-  });
+  let removed = 0;
+  for (const index of cells) {
+    if (removed >= targetHoles[sudokuDifficulty.value]) break;
+    const row = Math.floor(index / 9);
+    const col = index % 9;
+    const saved = sudokuPuzzle[row][col];
+    sudokuPuzzle[row][col] = 0;
+    if (countSudokuSolutions(sudokuPuzzle.map((line) => [...line])) === 1) removed += 1;
+    else sudokuPuzzle[row][col] = saved;
+  }
   sudokuValues = sudokuPuzzle.flat();
   sudokuNotes = Array.from({ length: 81 }, () => new Set());
   sudokuSelected = -1;
