@@ -57,6 +57,41 @@ roomDialog.addEventListener("click", (event) => {
 const today = new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "long", weekday: "long" });
 document.querySelector("#today-label").textContent = today.format(new Date());
 
+const islandMap = document.querySelector(".world-map");
+const islandTimeNote = document.querySelector("#island-time-note");
+const islandSun = document.querySelector(".world-map .sun");
+
+function updateIslandTime() {
+  const hour = new Date().getHours();
+  let mood = "day";
+  let note = "Солнечный день на острове";
+  let skySymbol = "✳";
+  if (hour >= 5 && hour < 11) {
+    mood = "morning";
+    note = "Доброе утро на острове";
+    skySymbol = "☼";
+  } else if (hour >= 11 && hour < 17) {
+    mood = "day";
+    note = "Солнечный день на острове";
+    skySymbol = "✳";
+  } else if (hour >= 17 && hour < 21) {
+    mood = "evening";
+    note = "Золотой вечер на острове";
+    skySymbol = "☼";
+  } else {
+    mood = "night";
+    note = "Тихая ночь на острове";
+    skySymbol = "☾";
+  }
+  islandMap.dataset.timeOfDay = mood;
+  islandTimeNote.textContent = note;
+  islandSun.textContent = skySymbol;
+  islandSun.setAttribute("aria-label", note);
+}
+updateIslandTime();
+window.setInterval(updateIslandTime, 60 * 1000);
+
+
 const soundToggle = document.querySelector("#sound-toggle");
 soundToggle.addEventListener("click", () => {
   const enabled = soundToggle.dataset.enabled === "true";
