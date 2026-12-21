@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f8f0e9" />
+  <meta name="description" content="My Little World — уютное личное пространство." />
+  <title>My Little World</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="My Little World — главная">
+        <span class="brand-mark">♡</span>
+        <span><strong>my little world</strong><small>your lovely little universe</small></span>
+      </a>
+      <div class="topbar-right">
+        <span class="date-label" id="today-label"></span>
+        <button class="icon-button" id="sound-toggle" aria-label="Включить или выключить звук" title="Звук выключен">♫</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="welcome-row">
+        <div>
+          <p class="eyebrow">A LITTLE PLACE JUST FOR YOU</p>
+          <h1>Добро пожаловать<br><em>домой.</em></h1>
+          <p class="welcome-copy">Здесь можно мечтать, записывать мысли и собирать маленькие радости.</p>
+        </div>
+        <aside class="welcome-note">
+          <span class="note-sparkle">✧</span>
+          <div class="pixel-bunny" aria-hidden="true">
+            <i class="ear ear-left"></i><i class="ear ear-right"></i>
+            <i class="bunny-face"><b></b><b></b><small></small></i>
+          </div>
+          <p>Привет, милая!<br><span>Рада тебя видеть ♡</span></p>
+        </aside>
+      </section>
+
+      <section class="world-section" aria-labelledby="map-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">EXPLORE YOUR UNIVERSE</p><h2 id="map-title">Твой маленький мир</h2></div>
+          <span class="map-hint">Нажми на место, чтобы зайти <span>↘</span></span>
+        </div>
+
+        <div class="world-map">
+          <div class="map-sky sky-one"></div><div class="map-sky sky-two"></div>
+          <div class="sun">✳</div>
+          <div class="cloud cloud-one">☁</div><div class="cloud cloud-two">☁</div>
+          <div class="map-path path-one"></div><div class="map-path path-two"></div>
+          <div class="pond"><span>✿</span><span>✧</span></div>
+          <div class="tree tree-one">✿</div><div class="tree tree-two">♣</div><div class="tree tree-three">✿</div>
+          <div class="map-label label-island">THE ISLAND</div>
+          <div class="map-label label-town">THE LITTLE TOWN</div>
+
+          <button class="place place-diary" data-room="diary"><span class="place-icon">📔</span><strong>Дневник</strong><small>твои мысли</small></button>
+          <button class="place place-sudoku" data-room="sudoku"><span class="place-icon">▦</span><strong>Судоку</strong><small>тихий отдых</small></button>
+          <button class="place place-articles" data-room="articles"><span class="place-icon">📚</span><strong>Журнал</strong><small>новые открытия</small></button>
+          <button class="place place-planner" data-room="planner"><span class="place-icon">🗓</span><strong>Планер</strong><small>дни и привычки</small></button>
+          <button class="place place-inspo" data-room="inspiration"><span class="place-icon">🎀</span><strong>Вдохновение</strong><small>доска идей</small></button>
+          <button class="place place-library" data-room="library"><span class="place-icon">♡</span><strong>Библиотека</strong><small>истории и романы</small></button>
+          <div class="map-stamp stamp-one">made with love</div><div class="map-stamp stamp-two">✧ 2026 ✧</div>
+        </div>
+        <p class="map-footnote">Каждая дверь ведёт в отдельную комнату. Остальные уголки мира появятся совсем скоро.</p>
+      </section>
+
+      <section class="quick-links">
+        <div><p class="eyebrow">A SOFT REMINDER</p><h2>Маленькие шаги — тоже шаги.</h2><p>Не обязательно успевать всё. Выбирай то, что сейчас принесёт тебе радость.</p></div>
+        <div class="quote-mark">“</div>
+      </section>
+    </main>
+    <footer>made for slow days &amp; pretty thoughts <span>♡</span></footer>
+  </div>
+
+  <dialog id="room-dialog" class="room-dialog">
+    <button class="dialog-close" id="dialog-close" aria-label="Закрыть">×</button>
+    <p class="eyebrow" id="room-kicker">YOUR LITTLE SPACE</p>
+    <div class="dialog-icon" id="room-icon">♡</div>
+    <h2 id="room-title">Комната</h2>
+    <p id="room-description"></p>
+    <div class="coming-soon"><span>✧</span> Эта комната пока обустраивается. Скоро здесь появится что-то особенное.</div>
+    <button class="back-button" id="back-button">Вернуться на карту</button>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
