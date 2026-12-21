@@ -60,6 +60,7 @@ document.querySelector("#today-label").textContent = today.format(new Date());
 const islandMap = document.querySelector(".world-map");
 const islandTimeNote = document.querySelector("#island-time-note");
 const islandSun = document.querySelector(".world-map .sun");
+const islandSeasonNote = document.querySelector("#island-season-note");
 
 function updateIslandTime() {
   const hour = new Date().getHours();
@@ -87,6 +88,25 @@ function updateIslandTime() {
   islandTimeNote.textContent = note;
   islandSun.textContent = skySymbol;
   islandSun.setAttribute("aria-label", note);
+  updateIslandSeason();
+}
+
+function updateIslandSeason() {
+  const month = new Date().getMonth();
+  let season = "winter";
+  let seasonName = "Зима";
+  if (month >= 2 && month <= 4) {
+    season = "spring";
+    seasonName = "Весна";
+  } else if (month >= 5 && month <= 7) {
+    season = "summer";
+    seasonName = "Лето";
+  } else if (month >= 8 && month <= 10) {
+    season = "autumn";
+    seasonName = "Осень";
+  }
+  islandMap.dataset.season = season;
+  islandSeasonNote.textContent = seasonName + " на острове";
 }
 updateIslandTime();
 window.setInterval(updateIslandTime, 60 * 1000);
