@@ -66,6 +66,7 @@
           <button class="place place-planner" data-room="planner"><span class="place-icon">🗓</span><strong>Планер</strong><small>дни и привычки</small></button>
           <button class="place place-inspo" data-room="inspiration"><span class="place-icon">🎀</span><strong>Вдохновение</strong><small>доска идей</small></button>
           <button class="place place-library" data-room="library"><span class="place-icon">♡</span><strong>Библиотека</strong><small>истории и романы</small></button>
+          <button type="button" class="map-object mailbox-object" id="island-mailbox" aria-label="Открыть почтовый ящик"><span class="mailbox-icon">✉</span><strong>Почта</strong><i class="mailbox-unread" id="mailbox-unread" aria-label="Есть новые письма"></i></button>
           <div class="map-stamp stamp-one">made with love</div><div class="map-stamp stamp-two">✧ 2026 ✧</div>
         </div>
         <p class="map-footnote">Каждая дверь ведёт в отдельную комнату. Остальные уголки мира появятся совсем скоро.</p>
@@ -322,6 +323,23 @@
       </section>
     </div>
   </dialog>
-\n  <script src="app.js"></script>
+\n  <dialog id="mailbox-dialog" class="mailbox-dialog">
+    <div class="mailbox-topbar">
+      <div><span class="eyebrow">A LITTLE POST FROM YOUR ISLAND</span><h2>Почтовый ящик</h2></div>
+      <button type="button" class="dialog-close" id="mailbox-close" aria-label="Закрыть почту">×</button>
+    </div>
+    <div class="mailbox-content">
+      <p class="mailbox-intro">Твои маленькие письма от жителей острова ♡</p>
+      <div class="mailbox-layout">
+        <nav class="mailbox-list" id="mailbox-list" aria-label="Список писем"></nav>
+        <article class="mailbox-letter" id="mailbox-letter" aria-live="polite">
+          <div class="mailbox-letter-stamp">♡</div>
+          <p>Выбери письмо слева, чтобы прочитать его.</p>
+        </article>
+      </div>
+      <p class="mailbox-footnote">Письма остаются в твоём ящике, даже если ты закроешь карту.</p>
+    </div>
+  </dialog>
+  <script src="app.js"></script>
 </body>
 </html>
