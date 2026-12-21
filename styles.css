@@ -858,3 +858,50 @@ footer {padding:28px 0 22px;text-align:center;color:#ad958a;font-size:9px;letter
   .mailbox-icon {width:27px;height:24px;font-size:18px}
   .mailbox-list {grid-template-columns:1fr}
 }
+
+
+/* A little bench beside the island pond */
+.bench-object {left:48%;bottom:7%}
+.bench-icon {display:grid;place-items:center;width:34px;height:24px;border:2px solid #a77f70;border-bottom-width:5px;border-radius:5px 5px 3px 3px;background:#d9b8a2;color:#fff8ee;font-size:21px;line-height:1}
+.world-map[data-time-of-day="night"] .bench-icon {background:#c9b5c5;border-color:#a998ad}
+.world-map[data-season="autumn"] .bench-icon {background:#c99b70;border-color:#a9825d}
+.world-map[data-season="winter"] .bench-icon {background:#b8c8c8;border-color:#91a9a8}
+.bench-dialog {width:min(650px,calc(100% - 28px));max-width:none;max-height:min(780px,calc(100% - 28px));padding:0;border:1px solid #e7d8ce;border-radius:16px;background:#fbf7f2;color:var(--ink);box-shadow:0 25px 90px #49372d38;overflow:auto}
+.bench-dialog::backdrop {background:#4a393266;backdrop-filter:blur(5px)}
+.bench-topbar {position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid var(--line);background:#fffaf5}
+.bench-topbar .eyebrow {margin:0 0 4px;font-size:8px}
+.bench-topbar h2 {margin:0;font-size:25px}
+.bench-topbar .dialog-close {position:static}
+.bench-content {padding:19px 24px 23px}
+.bench-intro {max-width:510px;margin:0 auto 18px;text-align:center;color:#9e887d;font:italic 13px/1.7 "Playfair Display",serif}
+.bench-form {padding:16px;border:1px solid #e8d9cf;border-radius:10px;background:#fffaf5}
+.bench-form label {display:block;margin-bottom:8px;color:#846a60;font:600 15px "Playfair Display",serif}
+.bench-form textarea {display:block;width:100%;resize:vertical;min-height:100px;border:1px solid #eadbd2;border-radius:7px;padding:11px;background:#fffdf9;color:#806b61;font:12px/1.7 "DM Sans",sans-serif;outline-color:#d7a8aa}
+.bench-form textarea::placeholder {color:#c1aea3}
+.bench-form-footer {display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px}
+.bench-form-footer span {color:#b09a8e;font-size:9px}
+.bench-form-footer button {border:0;border-radius:20px;padding:10px 15px;background:#b87980;color:white;font-size:10px;cursor:pointer}
+.bench-notes-heading {display:flex;justify-content:space-between;align-items:end;margin:22px 0 10px}
+.bench-notes-heading .planner-kicker {font-size:8px}
+.bench-notes-heading h3 {margin:3px 0 0;color:#765c51;font:600 20px "Playfair Display",serif}
+.bench-notes-heading>span {color:#b28b87;font:italic 17px "Playfair Display",serif}
+.bench-note-list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bench-note-card {position:relative;min-width:0;padding:14px 14px 10px;border:1px solid #eadbd0;border-radius:3px 12px 3px 12px;background:linear-gradient(145deg,#fffdf8,#f8eee7);box-shadow:0 4px 12px #7358490a}
+.bench-note-card:nth-child(3n+2) {background:linear-gradient(145deg,#fff8f7,#f7e9e9)}
+.bench-note-card p {margin:0 0 12px;color:#806b61;font:12px/1.75 "Playfair Display",serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.bench-note-footer {display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:8px;border-top:1px dashed #e6d8cf}
+.bench-note-footer time {color:#b09a8e;font-size:8px}
+.bench-note-footer button {border:0;background:transparent;color:#b17d83;font-size:9px;cursor:pointer}
+.bench-empty {padding:20px 8px;text-align:center;color:#b29e92;font:italic 12px/1.7 "Playfair Display",serif}
+.bench-empty[hidden] {display:none}
+.bench-footnote {margin:16px 0 0;text-align:center;color:#b09a8e;font-size:9px}
+@media(max-width:600px) {
+  .bench-dialog {width:calc(100% - 12px);max-height:calc(100% - 12px);border-radius:12px}
+  .bench-topbar {padding:14px 16px}.bench-topbar h2 {font-size:22px}
+  .bench-content {padding:15px 13px 18px}
+  .bench-note-list {grid-template-columns:1fr}
+  .bench-object {left:52%;bottom:7%}
+}
+@media(max-width:390px) {
+  .bench-object {left:52%;bottom:7%;padding:6px 7px}
+}
