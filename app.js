@@ -176,9 +176,53 @@ function resetEditor(force = false) {
   renderEntries();
 }
 
+
+/* Tiny pixel companions: a short hello whenever a room opens. */
+const roomCompanions = {
+  diary: { name: "Пуговка", color: "rose", sprite: ["0011100","0111110","1111111","1101011","1111111","0110110","0100010"], lines: ["Привет! Что сегодня хочется сохранить на бумаге? ♡","Здесь можно быть совершенно честной с собой.","Пусть эта страничка станет маленьким воспоминанием."] },
+  sudoku: { name: "Пиксель", color: "sage", sprite: ["0011100","0111110","1111111","1011101","1111111","0100010","0110110"], lines: ["Не торопись — каждая клеточка найдёт своё число.","Маленькая разминка для большого ума!","Я верю в твою логику. У тебя получится."] },
+  planner: { name: "Крошка", color: "lavender", sprite: ["0011100","0111110","1111111","1101011","1111111","0111110","0010100"], lines: ["Давай выберем один маленький шаг на сегодня.","Не нужно успевать всё. Начнём с главного?","План пусть помогает, а не торопит тебя."] },
+  inspiration: { name: "Бусинка", color: "pink", sprite: ["0001000","0011100","0111110","1111111","1011101","0111110","0010100"], lines: ["О, сколько красивого можно здесь собрать!","Сохраняй то, от чего внутри становится тепло.","Твоя доска — твой маленький музей вдохновения."] },
+  articles: { name: "Читти", color: "cream", sprite: ["0011100","0111110","1111111","1011101","1111111","0111110","0100010"], lines: ["Сегодня найдём что-нибудь любопытное?","Каждая новая мысль — маленькое открытие.","Выбирай тему, и отправимся узнавать новое."] },
+  library: { name: "Ромашка", color: "mauve", sprite: ["0011100","0111110","1111111","1101011","1111111","0111110","0100010"], lines: ["У меня припасена история с хорошим финалом.","Устраивайся поуютнее — впереди романтика.","Пусть сегодня случится хотя бы одна красивая история."] }
+};
+let roomGreetingTimer = null;
+const roomGreetingTurns = {};
+
+function showRoomCompanion(roomId, dialog) {
+  const companion = roomCompanions[roomId];
+  if (!companion || !dialog) return;
+  let card = dialog.querySelector(".room-greeting");
+  if (!card) {
+    card = document.createElement("aside");
+    card.className = "room-greeting";
+    card.setAttribute("aria-live", "polite");
+    card.innerHTML = '<div class="room-greeting-sprite" aria-hidden="true"></div><div class="room-greeting-copy"><strong></strong><p></p></div><button type="button" class="room-greeting-close" aria-label="Скрыть приветствие">×</button>';
+    dialog.append(card);
+    card.querySelector(".room-greeting-close").addEventListener("click", () => card.classList.remove("is-visible"));
+  }
+  const turn = roomGreetingTurns[roomId] || 0;
+  roomGreetingTurns[roomId] = turn + 1;
+  const line = companion.lines[turn % companion.lines.length];
+  const sprite = card.querySelector(".room-greeting-sprite");
+  sprite.className = "room-greeting-sprite " + companion.color;
+  sprite.replaceChildren();
+  companion.sprite.join("").split("").forEach((pixel) => {
+    const cell = document.createElement("i");
+    if (pixel !== "0") cell.className = "pixel pixel-" + pixel;
+    sprite.append(cell);
+  });
+  card.querySelector(".room-greeting-copy strong").textContent = companion.name;
+  card.querySelector(".room-greeting-copy p").textContent = line;
+  card.classList.add("is-visible");
+  if (roomGreetingTimer) window.clearTimeout(roomGreetingTimer);
+  roomGreetingTimer = window.setTimeout(() => card.classList.remove("is-visible"), 5200);
+}
+
 function openDiary() {
   resetEditor(true);
   renderEntries();
+  showRoomCompanion("diary", diaryDialog);
   diaryDialog.showModal();
 }
 
@@ -520,6 +564,7 @@ function checkSudokuComplete() {
 
 function openSudoku() {
   if (!sudokuSolution.length) startSudoku();
+  showRoomCompanion("sudoku", sudokuDialog);
   sudokuDialog.showModal();
 }
 
@@ -647,6 +692,7 @@ function selectedPlannerDate() {
 function openPlanner() {
   if (!plannerDateInput.value) plannerDateInput.value = localDateKey();
   renderPlanner();
+  showRoomCompanion("planner", plannerDialog);
   plannerDialog.showModal();
 }
 
@@ -819,6 +865,7 @@ function activeInspiration() {
 function openInspiration() {
   if (!activeInspiration()) activeInspirationBoard = inspirationData.boards[0].id;
   renderInspiration();
+  showRoomCompanion("inspiration", inspirationDialog);
   inspirationDialog.showModal();
 }
 
@@ -1018,6 +1065,7 @@ function saveJournalState() {
 
 function openJournal() {
   renderJournal();
+  showRoomCompanion("articles", journalDialog);
   journalDialog.showModal();
 }
 
@@ -1239,6 +1287,7 @@ function romanceIsFinished(story) {
 }
 function openRomanceLibrary() {
   renderRomanceLibrary();
+  showRoomCompanion("library", romanceLibraryDialog);
   romanceLibraryDialog.showModal();
 }
 function renderRomanceLibrary() {
