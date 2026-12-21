@@ -21,6 +21,10 @@ document.querySelectorAll("[data-room]").forEach((button) => {
       openDiary();
       return;
     }
+    if (button.dataset.room === "sudoku") {
+      openSudoku();
+      return;
+    }
     roomTitle.textContent = room.title;
     roomIcon.textContent = room.icon;
     roomDescription.textContent = room.description;
@@ -280,3 +284,257 @@ deleteButton.addEventListener("click", () => {
   resetEditor();
 });
 renderEntries();
+
+
+// Sudoku v1: generated puzzles, pencil notes, checks, hints and a simple timer.
+const sudokuDialog = document.querySelector("#sudoku-dialog");
+const sudokuBoard = document.querySelector("#sudoku-board");
+const sudokuNumberPad = document.querySelector("#sudoku-number-pad");
+const sudokuMessage = document.querySelector("#sudoku-message");
+const sudokuDifficulty = document.querySelector("#sudoku-difficulty");
+const sudokuTime = document.querySelector("#sudoku-time");
+const sudokuMistakes = document.querySelector("#sudoku-mistakes");
+const sudokuProgress = document.querySelector("#sudoku-progress");
+const sudokuNotesButton = document.querySelector("#sudoku-notes");
+let sudokuSolution = [];
+let sudokuPuzzle = [];
+let sudokuValues = [];
+let sudokuNotes = [];
+let sudokuSelected = -1;
+let sudokuNotesMode = false;
+let sudokuErrorCount = 0;
+let sudokuSeconds = 0;
+let sudokuTimer = null;
+let sudokuFinished = false;
+
+function shuffle(values) {
+  const result = [...values];
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+}
+
+function makeSudokuSolution() {
+  const pattern = (row, col) => (row * 3 + Math.floor(row / 3) + col) % 9;
+  const bands = shuffle([0, 1, 2]);
+  const rows = bands.flatMap((band) => shuffle([0, 1, 2]).map((row) => band * 3 + row));
+  const stacks = shuffle([0, 1, 2]);
+  const cols = stacks.flatMap((stack) => shuffle([0, 1, 2]).map((col) => stack * 3 + col));
+  const digits = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+  return rows.map((row) => cols.map((col) => digits[pattern(row, col)]));
+}
+
+function startSudoku() {
+  const removals = { easy: 34, medium: 43, hard: 49 };
+  sudokuSolution = makeSudokuSolution();
+  sudokuPuzzle = sudokuSolution.map((row) => [...row]);
+  const cells = shuffle(Array.from({ length: 81 }, (_, index) => index));
+  cells.slice(0, removals[sudokuDifficulty.value]).forEach((index) => {
+    sudokuPuzzle[Math.floor(index / 9)][index % 9] = 0;
+  });
+  sudokuValues = sudokuPuzzle.flat();
+  sudokuNotes = Array.from({ length: 81 }, () => new Set());
+  sudokuSelected = -1;
+  sudokuNotesMode = false;
+  sudokuErrorCount = 0;
+  sudokuSeconds = 0;
+  sudokuFinished = false;
+  sudokuNotesButton.textContent = "✎ Заметки: выкл.";
+  sudokuNotesButton.classList.remove("active");
+  sudokuMessage.textContent = "Выбери клетку, а затем цифру.";
+  sudokuMessage.className = "sudoku-message";
+  updateSudokuStats();
+  renderSudokuBoard();
+  if (sudokuTimer) clearInterval(sudokuTimer);
+  sudokuTimer = setInterval(() => {
+    if (sudokuFinished) return;
+    sudokuSeconds += 1;
+    updateSudokuStats();
+  }, 1000);
+}
+
+function updateSudokuStats() {
+  const minutes = String(Math.floor(sudokuSeconds / 60)).padStart(2, "0");
+  const seconds = String(sudokuSeconds % 60).padStart(2, "0");
+  sudokuTime.textContent = minutes + ":" + seconds;
+  sudokuMistakes.textContent = sudokuErrorCount + " / 3";
+  const filled = sudokuValues.filter((value) => value !== 0).length;
+  sudokuProgress.textContent = filled + " / 81";
+}
+
+function renderSudokuBoard() {
+  sudokuBoard.replaceChildren();
+  sudokuValues.forEach((value, index) => {
+    const row = Math.floor(index / 9);
+    const col = index % 9;
+    const cell = document.createElement("button");
+    cell.type = "button";
+    cell.className = "sudoku-cell";
+    cell.setAttribute("role", "gridcell");
+    cell.setAttribute("aria-label", "Строка " + (row + 1) + ", столбец " + (col + 1) + (value ? ", " + value : ", пусто"));
+    if (sudokuPuzzle[index] !== 0) cell.classList.add("given");
+    if (index === sudokuSelected) cell.classList.add("selected");
+    if (sudokuSelected >= 0) {
+      const selectedValue = sudokuValues[sudokuSelected];
+      if (row === Math.floor(sudokuSelected / 9) || col === sudokuSelected % 9) cell.classList.add("related");
+      if (selectedValue && value === selectedValue) cell.classList.add("same-number");
+    }
+    if (col === 2 || col === 5) cell.classList.add("thick-right");
+    if (row === 2 || row === 5) cell.classList.add("thick-bottom");
+    if (value) {
+      cell.textContent = String(value);
+      if (sudokuPuzzle[index] === 0) cell.classList.add("user-value");
+      if (sudokuPuzzle[index] === 0 && value !== sudokuSolution[row][col]) cell.classList.add("wrong-value");
+    } else if (sudokuNotes[index].size) {
+      const notes = document.createElement("span");
+      notes.className = "cell-notes";
+      for (let digit = 1; digit <= 9; digit++) {
+        const note = document.createElement("i");
+        note.textContent = sudokuNotes[index].has(digit) ? String(digit) : "";
+        notes.append(note);
+      }
+      cell.append(notes);
+    }
+    cell.addEventListener("click", () => {
+      if (sudokuFinished) return;
+      sudokuSelected = index;
+      renderSudokuBoard();
+    });
+    sudokuBoard.append(cell);
+  });
+  updateSudokuStats();
+  renderSudokuNumberPad();
+}
+
+function renderSudokuNumberPad() {
+  sudokuNumberPad.replaceChildren();
+  for (let digit = 1; digit <= 9; digit++) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = String(digit);
+    button.className = "number-button";
+    const count = sudokuValues.filter((value) => value === digit).length;
+    if (count >= 9) button.classList.add("used-up");
+    button.disabled = sudokuFinished;
+    button.addEventListener("click", () => enterSudokuDigit(digit));
+    sudokuNumberPad.append(button);
+  }
+}
+
+function enterSudokuDigit(digit) {
+  if (sudokuFinished || sudokuSelected < 0) {
+    sudokuMessage.textContent = "Сначала выбери пустую клетку.";
+    return;
+  }
+  if (sudokuPuzzle[sudokuSelected] !== 0) {
+    sudokuMessage.textContent = "Эту цифру изначально дала игра — её нельзя менять.";
+    return;
+  }
+  if (sudokuNotesMode) {
+    if (sudokuNotes[sudokuSelected].has(digit)) sudokuNotes[sudokuSelected].delete(digit);
+    else sudokuNotes[sudokuSelected].add(digit);
+  } else {
+    sudokuValues[sudokuSelected] = digit;
+    sudokuNotes[sudokuSelected].clear();
+    if (digit === sudokuSolution[Math.floor(sudokuSelected / 9)][sudokuSelected % 9]) {
+      sudokuMessage.textContent = "Верно! Так держать ♡";
+      sudokuMessage.className = "sudoku-message success";
+    } else {
+      sudokuMessage.textContent = "Не совсем. Можно исправить или проверить позже.";
+      sudokuMessage.className = "sudoku-message warning";
+    }
+    checkSudokuComplete();
+  }
+  renderSudokuBoard();
+}
+
+function checkSudokuComplete() {
+  if (sudokuValues.every((value, index) => value === sudokuSolution[Math.floor(index / 9)][index % 9])) {
+    sudokuFinished = true;
+    clearInterval(sudokuTimer);
+    sudokuMessage.textContent = "Ура! Судоку решено. Ты большая умница! ♡";
+    sudokuMessage.className = "sudoku-message success";
+    renderSudokuNumberPad();
+  }
+}
+
+function openSudoku() {
+  if (!sudokuSolution.length) startSudoku();
+  sudokuDialog.showModal();
+}
+
+document.querySelector("#sudoku-home").addEventListener("click", () => sudokuDialog.close());
+document.querySelector("#sudoku-close").addEventListener("click", () => sudokuDialog.close());
+sudokuDialog.addEventListener("click", (event) => {
+  if (event.target === sudokuDialog) sudokuDialog.close();
+});
+document.querySelector("#sudoku-new").addEventListener("click", () => {
+  if (!sudokuFinished && sudokuValues.length && !window.confirm("Начать новую игру? Текущая партия закончится.")) return;
+  startSudoku();
+});
+sudokuDifficulty.addEventListener("change", startSudoku);
+sudokuNotesButton.addEventListener("click", () => {
+  sudokuNotesMode = !sudokuNotesMode;
+  sudokuNotesButton.textContent = sudokuNotesMode ? "✎ Заметки: вкл." : "✎ Заметки: выкл.";
+  sudokuNotesButton.classList.toggle("active", sudokuNotesMode);
+  sudokuMessage.textContent = sudokuNotesMode ? "Режим заметок: выбери цифры-кандидаты." : "Режим заметок выключен.";
+});
+document.querySelector("#sudoku-erase").addEventListener("click", () => {
+  if (sudokuSelected < 0 || sudokuPuzzle[sudokuSelected] !== 0 || sudokuFinished) return;
+  sudokuValues[sudokuSelected] = 0;
+  sudokuNotes[sudokuSelected].clear();
+  renderSudokuBoard();
+});
+document.querySelector("#sudoku-check").addEventListener("click", () => {
+  if (sudokuFinished) return;
+  const hasWrong = sudokuValues.some((value, index) => value !== 0 && sudokuPuzzle[index] === 0 && value !== sudokuSolution[Math.floor(index / 9)][index % 9]);
+  if (hasWrong) {
+    sudokuErrorCount += 1;
+    sudokuMessage.textContent = "Есть неверные цифры. Попробуй ещё раз.";
+    sudokuMessage.className = "sudoku-message warning";
+    if (sudokuErrorCount >= 3) {
+      sudokuFinished = true;
+      clearInterval(sudokuTimer);
+      sudokuMessage.textContent = "Три ошибки — эта партия завершена. Начни новую, когда захочешь.";
+    }
+  } else {
+    sudokuMessage.textContent = "Пока всё верно! Продолжай в своём темпе.";
+    sudokuMessage.className = "sudoku-message success";
+  }
+  updateSudokuStats();
+});
+document.querySelector("#sudoku-hint").addEventListener("click", () => {
+  if (sudokuFinished) return;
+  let index = sudokuSelected;
+  if (index < 0 || sudokuPuzzle[index] !== 0 || sudokuValues[index] === sudokuSolution[Math.floor(index / 9)][index % 9]) {
+    index = sudokuValues.findIndex((value, i) => sudokuPuzzle[i] === 0 && value !== sudokuSolution[Math.floor(i / 9)][i % 9]);
+  }
+  if (index < 0) return;
+  sudokuSelected = index;
+  sudokuValues[index] = sudokuSolution[Math.floor(index / 9)][index % 9];
+  sudokuNotes[index].clear();
+  sudokuMessage.textContent = "Маленькая подсказка готова ♡";
+  sudokuMessage.className = "sudoku-message success";
+  checkSudokuComplete();
+  renderSudokuBoard();
+});
+document.addEventListener("keydown", (event) => {
+  if (!sudokuDialog.open || sudokuFinished) return;
+  if (/^[1-9]$/.test(event.key)) enterSudokuDigit(Number(event.key));
+  if ((event.key === "Backspace" || event.key === "Delete") && sudokuSelected >= 0) {
+    if (sudokuPuzzle[sudokuSelected] === 0) {
+      sudokuValues[sudokuSelected] = 0;
+      sudokuNotes[sudokuSelected].clear();
+      renderSudokuBoard();
+    }
+  }
+  if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(event.key)) {
+    event.preventDefault();
+    const current = sudokuSelected < 0 ? 0 : sudokuSelected;
+    const delta = { ArrowUp: -9, ArrowDown: 9, ArrowLeft: -1, ArrowRight: 1 }[event.key];
+    sudokuSelected = Math.max(0, Math.min(80, current + delta));
+    renderSudokuBoard();
+  }
+});
