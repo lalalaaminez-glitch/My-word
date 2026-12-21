@@ -1877,7 +1877,7 @@ function renderIslandAlbum() {
   islandAlbumGrid.replaceChildren();
   const collected = readIslandGifts()
     .map(key => {
-      const match = /^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(key);
+      const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(key);
       if (!match) return null;
       const year = Number(match[1]);
       const month = Number(match[2]) - 1;
