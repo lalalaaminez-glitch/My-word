@@ -53,4 +53,4 @@ npm run preview
 3. Define article and romance-library content workflows.
 4. Add account-backed storage and cross-device sync.
 
-The Journal, Inspiration Room and Romance Library are still previews; their full features will be implemented in later stages.
+The Journal and Romance Library are still previews; their full features will be implemented in later stages.
