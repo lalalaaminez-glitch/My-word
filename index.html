@@ -214,6 +214,33 @@
       <p class="planner-storage-note">Твои записи сохраняются в этом браузере на этом устройстве.</p>
     </div>
   </dialog>
+\n
+  <dialog id="inspiration-dialog" class="inspiration-dialog">
+    <div class="inspiration-topbar">
+      <button class="back-link" id="inspiration-home">← На карту</button>
+      <div class="inspiration-heading"><span class="eyebrow">COLLECT LITTLE THINGS</span><h2>Комната вдохновения</h2></div>
+      <button class="dialog-close" id="inspiration-close" aria-label="Закрыть">×</button>
+    </div>
+    <div class="inspiration-content">
+      <div class="inspiration-intro">
+        <div><span class="planner-kicker">ТВОЯ ЛИЧНАЯ КОЛЛЕКЦИЯ</span><h3>Красивые идеи, которые хочется сохранить ♡</h3><p>Создавай тематические доски и собирай на них свои находки.</p></div>
+        <button type="button" class="inspiration-add-board" id="inspiration-add-board">＋ Новая доска</button>
+      </div>
+      <div class="inspiration-board-tabs" id="inspiration-board-tabs" aria-label="Мои доски"></div>
+      <section class="inspiration-active-board">
+        <div class="inspiration-board-head"><div><span class="planner-kicker">MY MOODBOARD</span><h3 id="inspiration-board-title">Мои идеи</h3></div><button id="inspiration-delete-board" class="inspiration-delete-board" type="button">Удалить доску</button></div>
+        <form id="inspiration-item-form" class="inspiration-item-form">
+          <label class="inspiration-upload">＋ Добавить изображение<input id="inspiration-image" type="file" accept="image/*"></label>
+          <input id="inspiration-caption" type="text" maxlength="90" placeholder="Подпись или источник (необязательно)">
+          <button type="submit">Сохранить</button>
+        </form>
+        <p class="inspiration-hint">Добавляй собственные изображения с устройства. Они останутся в этой коллекции на текущем устройстве.</p>
+        <div id="inspiration-grid" class="inspiration-grid"></div>
+        <p id="inspiration-empty" class="inspiration-empty">Эта доска пока пустая. Добавь первую картинку и создай своё настроение ✿</p>
+      </section>
+      <p class="inspiration-storage-note">Коллекции сохраняются в браузере на этом устройстве.</p>
+    </div>
+  </dialog>
 \n  <script src="app.js"></script>
 </body>
 </html>
