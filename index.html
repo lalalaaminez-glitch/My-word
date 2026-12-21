@@ -44,7 +44,7 @@
       <section class="world-section" aria-labelledby="map-title">
         <div class="section-heading">
           <div><p class="eyebrow">EXPLORE YOUR UNIVERSE</p><h2 id="map-title">Твой маленький мир</h2></div>
-          <span class="map-hint">Нажми на место, чтобы зайти <span>↘</span></span>
+          <div class="map-heading-actions"><span class="map-hint">Нажми на место, чтобы зайти <span>↘</span></span><button type="button" class="island-calendar-open" id="island-calendar-open">✿ Календарь острова</button></div>
         </div>
 
         <div class="world-map">
@@ -359,6 +359,29 @@
       <p class="bench-footnote">Записки сохраняются в браузере на этом устройстве. Их видишь только ты.</p>
     </div>
   </dialog>
-  <script src="app.js"></script>
+
+  <dialog id="island-calendar-dialog" class="island-calendar-dialog">
+    <div class="island-calendar-topbar">
+      <div><span class="eyebrow">LITTLE ISLAND HAPPENINGS</span><h2>Календарь острова</h2></div>
+      <button type="button" class="dialog-close" id="island-calendar-close" aria-label="Закрыть календарь">×</button>
+    </div>
+    <div class="island-calendar-content">
+      <p class="island-calendar-intro">Дни рождения друзей, сезонные праздники и маленькие поводы собраться вместе ♡</p>
+      <div class="island-calendar-monthbar">
+        <button type="button" id="island-calendar-prev" aria-label="Предыдущий месяц">‹</button>
+        <h3 id="island-calendar-month"></h3>
+        <button type="button" id="island-calendar-next" aria-label="Следующий месяц">›</button>
+      </div>
+      <div class="island-calendar-weekdays" aria-hidden="true"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
+      <div class="island-calendar-grid" id="island-calendar-grid" aria-label="Дни месяца"></div>
+      <section class="island-calendar-day">
+        <div class="island-calendar-day-heading"><span class="planner-kicker">A LITTLE NOTE FOR THIS DAY</span><h3 id="island-calendar-selected-date">Выбери день</h3></div>
+        <div id="island-calendar-events" class="island-calendar-events"></div>
+      </section>
+      <div class="island-calendar-legend"><span><i class="calendar-dot birthday"></i> День рождения</span><span><i class="calendar-dot festival"></i> Праздник острова</span></div>
+      <p class="island-calendar-footnote">Это маленькие вымышленные праздники жителей My Little World. Календарь показывает даты по местному времени устройства.</p>
+    </div>
+  </dialog>
+\n  <script src="app.js"></script>
 </body>
 </html>
