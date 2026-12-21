@@ -172,6 +172,48 @@
       <p class="sudoku-footnote">Заметки помогают записывать возможные цифры. Ошибки считаются только при проверке или завершении клетки.</p>
     </div>
   </dialog>
-  <script src="app.js"></script>
+
+  <dialog id="planner-dialog" class="planner-dialog">
+    <div class="planner-topbar">
+      <button class="back-link" id="planner-home">← На карту</button>
+      <div class="planner-heading"><span class="eyebrow">A GENTLE LITTLE PLAN</span><h2>Мой планер</h2></div>
+      <button class="dialog-close" id="planner-close" aria-label="Закрыть планер">×</button>
+    </div>
+    <div class="planner-content">
+      <div class="planner-welcome">
+        <div><span class="planner-kicker">ОДИН ДЕНЬ ЗА РАЗ</span><h3 id="planner-date-title">Маленькие шаги тоже важны ♡</h3><p>Запланируй важное, оставь место для приятного.</p></div>
+        <label class="planner-date-label">Выбрать день<input id="planner-date" type="date"></label>
+      </div>
+      <div class="planner-summary">
+        <div><small>ЗАДАЧИ ВЫПОЛНЕНЫ</small><strong id="planner-task-count">0 / 0</strong></div>
+        <div><small>ПРИВЫЧКИ ОТМЕЧЕНЫ</small><strong id="planner-habit-count">0 / 0</strong></div>
+        <div><small>НАСТРОЕНИЕ ДНЯ</small><strong>бережно к себе ♡</strong></div>
+      </div>
+      <div class="planner-columns">
+        <section class="planner-panel">
+          <div class="planner-panel-title"><div><span class="planner-kicker">TO-DO LIST</span><h3>Мои задачи</h3></div><span class="planner-flower">✿</span></div>
+          <form id="planner-task-form" class="planner-task-form">
+            <input id="planner-task-input" type="text" maxlength="100" placeholder="Например, повторить билет…" required>
+            <select id="planner-task-priority" aria-label="Приоритет"><option value="normal">Обычная</option><option value="important">Важная</option><option value="urgent">Срочная</option></select>
+            <button type="submit" aria-label="Добавить задачу">＋</button>
+          </form>
+          <div class="planner-task-list" id="planner-task-list"></div>
+          <p class="planner-empty" id="planner-task-empty">Здесь пока тихо. Добавь первую задачку ♡</p>
+        </section>
+        <section class="planner-panel habits-panel">
+          <div class="planner-panel-title"><div><span class="planner-kicker">LITTLE RITUALS</span><h3>Мои привычки</h3></div><span class="planner-flower">୨୧</span></div>
+          <form id="planner-habit-form" class="planner-habit-form">
+            <input id="planner-habit-input" type="text" maxlength="50" placeholder="Новая привычка…" required>
+            <button type="submit" aria-label="Добавить привычку">＋</button>
+          </form>
+          <div class="planner-habit-list" id="planner-habit-list"></div>
+          <p class="planner-empty" id="planner-habit-empty">Добавь маленький ритуал для себя.</p>
+          <p class="planner-habit-note">Не обязательно идеально. Важно возвращаться к тому, что тебе помогает.</p>
+        </section>
+      </div>
+      <p class="planner-storage-note">Твои записи сохраняются в этом браузере на этом устройстве.</p>
+    </div>
+  </dialog>
+\n  <script src="app.js"></script>
 </body>
 </html>
