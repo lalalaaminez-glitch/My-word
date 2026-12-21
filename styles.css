@@ -905,3 +905,56 @@ footer {padding:28px 0 22px;text-align:center;color:#ad958a;font-size:9px;letter
 @media(max-width:390px) {
   .bench-object {left:52%;bottom:7%;padding:6px 7px}
 }
+
+
+/* A tiny island calendar, tucked beside the map heading. */
+.map-heading-actions {display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:flex-end}
+.island-calendar-open {border:1px solid #e4d1c5;border-radius:20px;padding:8px 13px;background:#fffaf4;color:#98766e;font:500 10px "DM Sans",sans-serif;cursor:pointer;box-shadow:0 3px 10px #7358490a;transition:transform .2s,background .2s}
+.island-calendar-open:hover {transform:translateY(-2px);background:#f8eeeb}
+.island-calendar-dialog {width:min(590px,calc(100% - 28px));max-width:none;max-height:min(850px,calc(100% - 28px));padding:0;border:1px solid #e7d8ce;border-radius:16px;background:#fbf7f2;color:var(--ink);box-shadow:0 25px 90px #49372d38;overflow:auto}
+.island-calendar-dialog::backdrop {background:#4a393266;backdrop-filter:blur(5px)}
+.island-calendar-topbar {position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid var(--line);background:#fffaf5}
+.island-calendar-topbar .eyebrow {margin:0 0 4px;font-size:8px}
+.island-calendar-topbar h2 {margin:0;font-size:25px}
+.island-calendar-topbar .dialog-close {position:static}
+.island-calendar-content {padding:17px 24px 22px}
+.island-calendar-intro {margin:0 auto 15px;text-align:center;color:#a18a7e;font:italic 12px/1.7 "Playfair Display",serif}
+.island-calendar-monthbar {display:flex;align-items:center;justify-content:space-between;margin:0 auto 12px;max-width:390px}
+.island-calendar-monthbar h3 {margin:0;color:#765c51;font:600 19px "Playfair Display",serif;text-transform:capitalize}
+.island-calendar-monthbar button {width:31px;height:31px;border:1px solid #eadbd2;border-radius:50%;background:#fffaf6;color:#a77c7c;font-size:23px;line-height:1;cursor:pointer}
+.island-calendar-weekdays,.island-calendar-grid {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;max-width:390px;margin:0 auto}
+.island-calendar-weekdays {margin-bottom:5px}
+.island-calendar-weekdays span {padding:5px 0;text-align:center;color:#b29c90;font-size:9px}
+.island-calendar-date {position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:1;border:1px solid transparent;border-radius:9px;background:#fffaf6;color:#806b61;font:500 11px "DM Sans",sans-serif;cursor:pointer}
+.island-calendar-date:hover {border-color:#d9b8b2;background:#f9efeb}
+.island-calendar-date.outside {opacity:.35}
+.island-calendar-date.today {border-color:#c58d91;color:#a46770}
+.island-calendar-date.selected {background:#ead5d3;color:#76545a;border-color:#d2a7a5;box-shadow:inset 0 0 0 1px #fff8f2}
+.island-calendar-date-dots {position:absolute;bottom:4px;display:flex;gap:3px}
+.island-calendar-date-dots i,.calendar-dot {display:inline-block;width:5px;height:5px;border-radius:50%;background:#c78d91}
+.island-calendar-date-dots i.festival,.calendar-dot.festival {background:#a6ae8e}
+.island-calendar-day {max-width:440px;margin:20px auto 0;padding:15px;border:1px solid #eadbd2;border-radius:10px;background:#fffaf5}
+.island-calendar-day-heading .planner-kicker {font-size:8px}
+.island-calendar-day-heading h3 {margin:4px 0 11px;color:#765c51;font:600 17px "Playfair Display",serif;text-transform:capitalize}
+.island-calendar-events {display:grid;gap:9px}
+.island-calendar-event {display:flex;gap:10px;padding:10px;border-radius:8px;background:#f8eeeb}
+.island-calendar-event.festival {background:#f0f2e9}
+.island-calendar-event-icon {flex:0 0 30px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff9f3;font-size:16px}
+.island-calendar-event h4 {margin:0 0 4px;color:#80645b;font:600 13px "Playfair Display",serif}
+.island-calendar-event p,.island-calendar-quiet {margin:0;color:#9a8378;font:11px/1.65 "DM Sans",sans-serif}
+.island-calendar-quiet {padding:5px 0}
+.island-calendar-legend {display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:13px 0 0;color:#a38d82;font-size:9px}
+.island-calendar-legend span {display:flex;align-items:center;gap:6px}
+.calendar-dot {width:7px;height:7px}
+.island-calendar-footnote {margin:14px 0 0;text-align:center;color:#b09a8e;font-size:8px;line-height:1.6}
+@media(max-width:600px) {
+  .section-heading {align-items:flex-start}
+  .map-heading-actions {align-items:flex-end;gap:7px}
+  .island-calendar-open {padding:7px 10px;font-size:9px}
+  .island-calendar-dialog {width:calc(100% - 12px);max-height:calc(100% - 12px);border-radius:12px}
+  .island-calendar-topbar {padding:14px 16px}.island-calendar-topbar h2 {font-size:22px}
+  .island-calendar-content {padding:14px 12px 18px}
+  .island-calendar-weekdays,.island-calendar-grid {gap:3px}
+  .island-calendar-date {border-radius:7px;font-size:10px}
+  .island-calendar-date-dots {bottom:3px}
+}
