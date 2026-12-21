@@ -222,7 +222,7 @@ footer {padding:28px 0 22px;text-align:center;color:#ad958a;font-size:9px;letter
 .planner-welcome h3 { margin: 6px 0 5px; color: #755c54; font: 500 25px 'Playfair Display',serif; }
 .planner-welcome p { margin: 0; color: #a38e82; font: italic 12px 'Playfair Display',serif; }
 .planner-date-label { display: flex; flex-direction: column; gap: 6px; color: #a58c80; font-size: 9px; }
-.planner-date-label input { border: 1px solid #e6d8cf; border-radius: 7px; padding: 9px 10px; background: #fffdfa; color: #806b61; font: 11px inherit; }
+.planner-date-label input { border: 1px solid #e6d8cf; border-radius: 7px; padding: 9px 10px; background: #fffdfa; color: #806b61; font-size: 11px; }
 .planner-summary { display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 10px; margin-bottom: 18px; }
 .planner-summary>div { display: flex; flex-direction: column; gap: 7px; padding: 13px 15px; border: 1px solid #eee1d8; border-radius: 9px; background: #fffaf6; }
 .planner-summary small { color: #b39b8e; font-size: 7px; letter-spacing: 1px; }
