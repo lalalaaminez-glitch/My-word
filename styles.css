@@ -599,3 +599,56 @@ footer {padding:28px 0 22px;text-align:center;color:#ad958a;font-size:9px;letter
 @media(prefers-reduced-motion:reduce) {
   .room-greeting {transition:none}
 }
+
+
+/* A little life on the island — subtle, low-motion CSS details */
+@keyframes island-cloud-drift {
+  0%,100% { translate:0 0; }
+  50% { translate:10px -3px; }
+}
+@keyframes island-sun-glow {
+  0%,100% { transform:rotate(0deg) scale(1); opacity:.88; }
+  50% { transform:rotate(8deg) scale(1.06); opacity:1; }
+}
+@keyframes island-water-glimmer {
+  0%,100% { opacity:.28; transform:translateX(-8%) scaleX(.86); }
+  50% { opacity:.7; transform:translateX(8%) scaleX(1.05); }
+}
+@keyframes island-tree-sway {
+  0%,100% { rotate:-2deg; }
+  50% { rotate:2deg; }
+}
+@keyframes island-flower-twinkle {
+  0%,100% { opacity:.55; scale:.9; }
+  50% { opacity:1; scale:1.12; }
+}
+.world-map .cloud-one { animation:island-cloud-drift 13s ease-in-out infinite; }
+.world-map .cloud-two { animation:island-cloud-drift 17s ease-in-out infinite reverse; }
+.world-map .sun { transform-origin:center; animation:island-sun-glow 9s ease-in-out infinite; }
+.world-map .pond { overflow:hidden; }
+.world-map .pond:after {
+  content:"";
+  position:absolute;
+  left:12%;top:23%;
+  width:75%;height:18%;
+  border-radius:50%;
+  background:linear-gradient(90deg,transparent,#f5fff0b5,transparent);
+  filter:blur(2px);
+  animation:island-water-glimmer 6s ease-in-out infinite;
+  pointer-events:none;
+}
+.world-map .tree { transform-origin:50% 90%; }
+.world-map .tree-one { animation:island-tree-sway 7s ease-in-out infinite; }
+.world-map .tree-two { animation:island-tree-sway 8.5s ease-in-out infinite reverse; }
+.world-map .tree-three { animation:island-tree-sway 6.5s ease-in-out infinite; }
+.world-map .pond span:first-child,
+.world-map .pond span:last-child { animation:island-flower-twinkle 4.5s ease-in-out infinite; }
+.world-map .pond span:last-child { animation-delay:1.7s; }
+.world-map .map-stamp { transition:opacity .25s ease; }
+.world-map:hover .map-stamp { opacity:1; }
+@media(prefers-reduced-motion:reduce) {
+  .world-map .cloud-one,.world-map .cloud-two,.world-map .sun,
+  .world-map .pond:after,.world-map .tree-one,.world-map .tree-two,
+  .world-map .tree-three,.world-map .pond span:first-child,
+  .world-map .pond span:last-child { animation:none!important; }
+}
