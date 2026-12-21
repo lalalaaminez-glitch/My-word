@@ -1567,8 +1567,10 @@ function openMailboxLetter(id) {
   renderMailbox(id);
 }
 document.querySelector("#island-mailbox").addEventListener("click", () => {
-  renderMailbox(mailboxLetters.find(letter => !mailboxRead.includes(letter.id))?.id || mailboxLetters[0].id);
+  const firstUnread = mailboxLetters.find(letter => !mailboxRead.includes(letter.id));
+  renderMailbox(firstUnread?.id || mailboxLetters[0].id);
   mailboxDialog.showModal();
+  openMailboxLetter(firstUnread?.id || mailboxLetters[0].id);
 });
 document.querySelector("#mailbox-close").addEventListener("click", () => mailboxDialog.close());
 mailboxDialog.addEventListener("click", event => {
