@@ -1486,3 +1486,92 @@ document.querySelector("#library-reader-back").addEventListener("click",()=>{rom
 document.querySelector("#library-reader-close").addEventListener("click",()=>romanceReaderDialog.close());
 romanceLibraryDialog.addEventListener("click",event=>{if(event.target===romanceLibraryDialog)romanceLibraryDialog.close();});
 romanceReaderDialog.addEventListener("click",event=>{if(event.target===romanceReaderDialog)romanceReaderDialog.close();});
+
+
+// Island mailbox: six little letters, with read status stored on this device.
+const mailboxLetters = [
+  { id:"pugovka", from:"Пуговка", room:"Дневник", symbol:"♡", subject:"Для твоей тихой страницы", body:"Привет, милая!\n\nСегодня можно оставить одну страницу пустой — и это тоже нормально. Не каждый день обязан становиться историей. Иногда достаточно просто прожить его, заметить что-то хорошее и бережно отнестись к себе.\n\nОбнимаю, Пуговка ♡" },
+  { id:"pixel", from:"Пиксель", room:"Судоку", symbol:"▦", subject:"Маленькая пауза", body:"Эй, привет!\n\nЕсли какая-то задачка не решается, отойди на минутку, потянись и посмотри в окно. Иногда правильная цифра находится именно тогда, когда перестаёшь на неё сердиться.\n\nТвой логичный друг, Пиксель" },
+  { id:"kroshka", from:"Крошка", room:"Планер", symbol:"✧", subject:"Не планируй всё сразу", body:"Привет!\n\nВыбери на сегодня одну важную вещь и одну приятную. Этого уже достаточно, чтобы день имел направление и маленькую радость. Остальное можно перенести без чувства вины.\n\nТвоя Крошка ୨୧" },
+  { id:"businka", from:"Бусинка", room:"Вдохновение", symbol:"🎀", subject:"Охота за красотой", body:"У меня для тебя задание: найди сегодня три красивые детали вокруг. Это может быть сочетание цветов, витрина, узор на чашке или свет на стене. Сохрани их в памяти — вдохновение часто прячется совсем рядом.\n\nЦелую, Бусинка" },
+  { id:"chitti", from:"Читти", room:"Журнал", symbol:"✿", subject:"Вопрос на любопытство", body:"А ты замечала, что запахи часто вызывают воспоминания быстрее, чем фотографии? Обоняние тесно связано с областями мозга, участвующими в эмоциях и памяти.\n\nМаленькая идея: вспомни запах, который мгновенно переносит тебя в приятный момент.\n\nТвой Читти" },
+  { id:"romashka", from:"Ромашка", room:"Библиотека", symbol:"❀", subject:"Как в начале хорошей истории", body:"Представь: за окном тихий дождь, на столе остывает чай, а в книге кто-то оставил закладку с короткой фразой: «Кажется, мы уже встречались в чьей-то мечте».\n\nНе знаю, что будет дальше, но мне кажется, это начало чего-то очень нежного.\n\nТвоя Ромашка ♡" }
+];
+const mailboxStorageKey = "my-little-world-mail-v1";
+const mailboxDialog = document.querySelector("#mailbox-dialog");
+const mailboxList = document.querySelector("#mailbox-list");
+const mailboxLetter = document.querySelector("#mailbox-letter");
+const mailboxUnread = document.querySelector("#mailbox-unread");
+let mailboxRead = [];
+try {
+  const savedMailbox = JSON.parse(localStorage.getItem(mailboxStorageKey) || "[]");
+  mailboxRead = Array.isArray(savedMailbox) ? savedMailbox : [];
+} catch { mailboxRead = []; }
+
+function saveMailboxRead() {
+  try { localStorage.setItem(mailboxStorageKey, JSON.stringify(mailboxRead)); }
+  catch { /* The mailbox remains usable even if local storage is full. */ }
+}
+function updateMailboxIndicator() {
+  const unreadCount = mailboxLetters.filter(letter => !mailboxRead.includes(letter.id)).length;
+  mailboxUnread.hidden = unreadCount === 0;
+  mailboxUnread.textContent = unreadCount > 9 ? "9+" : String(unreadCount);
+  document.querySelector("#island-mailbox").setAttribute("aria-label", unreadCount ? `Открыть почтовый ящик, новых писем: ${unreadCount}` : "Открыть почтовый ящик");
+}
+function renderMailbox(selectedId = null) {
+  mailboxList.replaceChildren();
+  mailboxLetters.forEach(letter => {
+    const isRead = mailboxRead.includes(letter.id);
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "mailbox-letter-link" + (letter.id === selectedId ? " active" : "");
+    const symbol = document.createElement("span");
+    symbol.className = "mailbox-list-symbol";
+    symbol.textContent = letter.symbol;
+    const copy = document.createElement("span");
+    copy.className = "mailbox-list-copy";
+    const sender = document.createElement("strong");
+    sender.textContent = letter.from;
+    const subject = document.createElement("small");
+    subject.textContent = letter.subject;
+    copy.append(sender, subject);
+    const status = document.createElement("i");
+    status.className = "mailbox-status" + (isRead ? " is-read" : "");
+    status.textContent = isRead ? "✓" : "•";
+    button.append(symbol, copy, status);
+    button.addEventListener("click", () => openMailboxLetter(letter.id));
+    mailboxList.append(button);
+  });
+  updateMailboxIndicator();
+}
+function openMailboxLetter(id) {
+  const letter = mailboxLetters.find(item => item.id === id);
+  if (!letter) return;
+  if (!mailboxRead.includes(id)) {
+    mailboxRead.push(id);
+    saveMailboxRead();
+  }
+  mailboxLetter.replaceChildren();
+  const stamp = document.createElement("div");
+  stamp.className = "mailbox-letter-stamp";
+  stamp.textContent = letter.symbol;
+  const from = document.createElement("p");
+  from.className = "mailbox-letter-from";
+  from.textContent = letter.from + " · " + letter.room;
+  const subject = document.createElement("h3");
+  subject.textContent = letter.subject;
+  const body = document.createElement("p");
+  body.className = "mailbox-letter-body";
+  body.textContent = letter.body;
+  mailboxLetter.append(stamp, from, subject, body);
+  renderMailbox(id);
+}
+document.querySelector("#island-mailbox").addEventListener("click", () => {
+  renderMailbox(mailboxLetters.find(letter => !mailboxRead.includes(letter.id))?.id || mailboxLetters[0].id);
+  mailboxDialog.showModal();
+});
+document.querySelector("#mailbox-close").addEventListener("click", () => mailboxDialog.close());
+mailboxDialog.addEventListener("click", event => {
+  if (event.target === mailboxDialog) mailboxDialog.close();
+});
+renderMailbox();
