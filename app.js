@@ -1776,3 +1776,25 @@ document.querySelector("#island-calendar-next").addEventListener("click",()=>{
   renderIslandCalendar();
 });
 islandCalendarDialog.addEventListener("click",event=>{if(event.target===islandCalendarDialog)islandCalendarDialog.close();});
+
+// A tiny celebration appears on the map when an island event falls on today's date.
+const islandCelebration = document.querySelector("#island-celebration");
+const islandCelebrationTitle = document.querySelector("#island-celebration-title");
+const islandCelebrationSubtitle = document.querySelector("#island-celebration-subtitle");
+const islandPartyDecor = document.querySelector("#island-party-decor");
+
+function updateIslandCelebration() {
+  const today = new Date();
+  const todaysEvents = eventsForCalendarDate(today);
+  islandCelebration.hidden = todaysEvents.length === 0;
+  islandPartyDecor.hidden = todaysEvents.length === 0;
+  islandMap.dataset.celebration = todaysEvents.length ? todaysEvents[0].type : "none";
+  if (!todaysEvents.length) return;
+  const event = todaysEvents[0];
+  islandCelebrationTitle.textContent = event.title;
+  islandCelebrationSubtitle.textContent = event.type === "birthday"
+    ? "Сегодня на острове праздник! Заходи поздравить ♡"
+    : "Сегодня особенный день. Загляни в календарь ✧";
+}
+updateIslandCelebration();
+
